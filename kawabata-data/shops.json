@@ -375,7 +375,7 @@
       "gallery": [],
       "verified_at": "2026-11-25",
       "is_published": true,
-      "updated_at": "2026-11-25T03:24:00Z",
+      "updated_at": "2026-11-29T02:57:08.455Z",
       "shop_confirmed": false,
       "specials": [],
       "features": [],
@@ -452,7 +452,8 @@
           "label": "NAVITIME",
           "url": "https://www.navitime.co.jp/category/0304001/05201052000/"
         }
-      ]
+      ],
+      "google_maps_url": null
     },
     {
       "id": "ba01c141-1edd-4510-a32f-baeed8911001",
@@ -478,7 +479,7 @@
       "gallery": [],
       "verified_at": "2026-11-25",
       "is_published": true,
-      "updated_at": "2026-11-25T03:24:00Z",
+      "updated_at": "2026-11-29T02:56:55.594Z",
       "shop_confirmed": false,
       "specials": [],
       "features": [],
@@ -555,7 +556,8 @@
           "label": "NAVITIME",
           "url": "https://www.navitime.co.jp/category/0304001/05201052000/"
         }
-      ]
+      ],
+      "google_maps_url": null
     },
     {
       "id": "dd18a05a-2221-4cbf-ada6-1216b50e46d4",
@@ -581,7 +583,7 @@
       "gallery": [],
       "verified_at": "2026-11-24",
       "is_published": true,
-      "updated_at": "2026-11-24T14:00:00Z",
+      "updated_at": "2026-11-29T02:56:41.733Z",
       "shop_confirmed": false,
       "specials": [],
       "features": [],
@@ -695,7 +697,8 @@
           "label": "HOT PEPPER グルメ",
           "url": "https://www.hotpepper.jp/strJ000101249/"
         }
-      ]
+      ],
+      "google_maps_url": null
     },
     {
       "id": "2f3cfed1-c0e5-4264-94fa-12d74f130ff4",
@@ -721,7 +724,7 @@
       "gallery": [],
       "verified_at": "2026-11-24",
       "is_published": true,
-      "updated_at": "2026-11-24T14:00:00Z",
+      "updated_at": "2026-11-29T02:56:24.569Z",
       "shop_confirmed": false,
       "specials": [],
       "features": [],
@@ -743,7 +746,7 @@
           "ranges": [
             {
               "open": "17:00",
-              "close": "24:00"
+              "close": "00:00"
             }
           ]
         },
@@ -752,7 +755,7 @@
           "ranges": [
             {
               "open": "17:00",
-              "close": "24:00"
+              "close": "00:00"
             }
           ]
         },
@@ -761,7 +764,7 @@
           "ranges": [
             {
               "open": "17:00",
-              "close": "24:00"
+              "close": "00:00"
             }
           ]
         },
@@ -770,7 +773,7 @@
           "ranges": [
             {
               "open": "17:00",
-              "close": "24:00"
+              "close": "00:00"
             }
           ]
         },
@@ -779,7 +782,7 @@
           "ranges": [
             {
               "open": "17:00",
-              "close": "24:00"
+              "close": "00:00"
             }
           ]
         },
@@ -788,7 +791,7 @@
           "ranges": [
             {
               "open": "17:00",
-              "close": "24:00"
+              "close": "00:00"
             }
           ]
         }
@@ -802,7 +805,8 @@
           "label": "NAVITIME",
           "url": "https://www.navitime.co.jp/category/0308/05201052000/"
         }
-      ]
+      ],
+      "google_maps_url": null
     },
     {
       "id": "8b417a8c-6e58-4c66-aa49-c365c42f4720",
@@ -944,7 +948,7 @@
       "gallery": [],
       "verified_at": "2026-11-24",
       "is_published": true,
-      "updated_at": "2026-11-24T14:00:00Z",
+      "updated_at": "2026-11-29T02:52:52.183Z",
       "shop_confirmed": false,
       "specials": [],
       "features": [],
@@ -1156,7 +1160,7 @@
       "photo_permission": true,
       "verified_at": "2026-11-13",
       "is_published": true,
-      "updated_at": "2026-11-25T18:14:38.778Z",
+      "updated_at": "2026-11-29T02:53:01.695Z",
       "sources": [],
       "shop_confirmed": false,
       "gallery": [],
@@ -1637,7 +1641,7 @@
       "photo_permission": true,
       "verified_at": "2026-11-25",
       "is_published": true,
-      "updated_at": "2026-11-25T18:15:08.623Z",
+      "updated_at": "2026-11-29T02:52:11.747Z",
       "sources": [
         {
           "label": "秋田川反漁屋酒場 公式ページ",
@@ -1767,7 +1771,7 @@
       "photo_permission": true,
       "verified_at": "2026-11-09",
       "is_published": true,
-      "updated_at": "2026-11-14T15:39:39.538Z",
+      "updated_at": "2026-11-29T02:52:42.310Z",
       "sources": [
         {
           "label": "あきた元気ナビ",
@@ -1991,7 +1995,7 @@
       "photo_permission": true,
       "verified_at": "2026-11-25",
       "is_published": true,
-      "updated_at": "2026-11-25T18:15:25.010Z",
+      "updated_at": "2026-11-29T02:53:11.675Z",
       "sources": [
         {
           "label": "BARアラジン 公式サイト",
@@ -2221,7 +2225,7 @@
       "photo_permission": true,
       "verified_at": "2026-11-09",
       "is_published": true,
-      "updated_at": "2026-11-25T18:15:32.381Z",
+      "updated_at": "2026-11-29T02:52:33.239Z",
       "sources": [
         {
           "label": "NAVITIME（秋田市大町の居酒屋一覧）",
@@ -2329,7 +2333,7 @@
       "photo_permission": true,
       "verified_at": "2026-11-25",
       "is_published": true,
-      "updated_at": "2026-11-25T18:15:39.856Z",
+      "updated_at": "2026-11-29T02:52:23.520Z",
       "sources": [
         {
           "label": "半兵ヱ 公式サイト（店舗案内）",
