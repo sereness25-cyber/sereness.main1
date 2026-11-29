@@ -1539,17 +1539,6 @@
       ],
       "specials": [
         {
-          "date": "2026-11-22",
-          "closed": false,
-          "ranges": [
-            {
-              "open": "19:00",
-              "close": "27:00"
-            }
-          ],
-          "note": ""
-        },
-        {
           "date": "2026-12-11",
           "closed": false,
           "ranges": [
