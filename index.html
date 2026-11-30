@@ -866,6 +866,18 @@
   section.price .pr-l2 b{color:#C46F3C !important;text-shadow:none !important}
   section.price .pr-script{color:rgba(180,110,70,.45) !important}
   section.price h2::after{background:linear-gradient(90deg,#E8B48E 0 50%,#4A3226 50% 100%) !important}
+  .notice-bar{text-align:left !important;padding:10px 16px 8px !important}
+  .notice-bar .nb-head{margin:0 auto 4px;max-width:560px;font-size:11px;letter-spacing:.2em;color:#A0652B;font-weight:700}
+  .notice-bar .nb-list{list-style:none;margin:0 auto;padding:0;max-width:560px}
+  .notice-bar .nb-item{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px dashed rgba(160,101,43,.25);font-size:13.5px;line-height:1.5}
+  .notice-bar .nb-item:first-child{border-top:none}
+  .notice-bar .nb-date{flex:0 0 auto;min-width:4.6em;font-weight:700;color:#6A3F26;font-variant-numeric:tabular-nums}
+  .notice-bar .nb-tag{flex:0 0 auto;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;background:#C98A62}
+  .notice-bar .nb-closed .nb-tag{background:#B9786F}
+  .notice-bar .nb-text{flex:1 1 auto;min-width:0;color:#6A3F26}
+  .notice-bar .nb-more{display:none}
+  .notice-bar.nb-open .nb-more{display:flex}
+  .notice-bar .nb-toggle{display:block;margin:4px auto 0;padding:2px 12px;border:1px solid rgba(160,101,43,.4);border-radius:999px;background:rgba(255,255,255,.5);color:#8A5A2B;font-size:12px;font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -999,18 +1011,42 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
       fq.innerHTML = '<b>A.</b>' + ds.lines.map(function(l){ return l.days + 'は' + l.time; }).join('、') + 'です。' + (ds.closed ? '定休日は' + ds.closed + 'です。' : '');
     }
 
-    var msgs = [];
-    if (C.notice) msgs.push(C.notice);
+    // お知らせは1件ずつ行に分けて表示する（日付・内容・休み/時間変更の色分け）
+    var items = [];
+    if (C.notice) items.push({date: '', text: C.notice, kind: 'info'});
     for (var k = 0; k < 14; k++) {
       var d2 = new Date(today); d2.setDate(d2.getDate() + k);
       var h2 = hoursFor(d2);
       if (h2.exception) {
-        msgs.push((d2.getMonth() + 1) + '月' + d2.getDate() + '日(' + NAMES[d2.getDay()] + ') ' +
-          (h2.closed ? (h2.note || '臨時休業') : '営業時間 ' + clock(h2.open) + '〜' + clock(h2.close) + (h2.note ? '(' + h2.note + ')' : '')));
+        items.push({date: (d2.getMonth() + 1) + '/' + d2.getDate() + '(' + NAMES[d2.getDay()] + ')',
+          text: h2.closed ? (h2.note || '臨時休業') : clock(h2.open) + '〜' + clock(h2.close) + (h2.note ? '（' + h2.note + '）' : ''),
+          kind: h2.closed ? 'closed' : 'hours'});
       }
     }
     var nb = document.getElementById('noticeBar');
-    if (nb) { nb.textContent = msgs.join('  /  '); nb.hidden = msgs.length === 0; }
+    if (nb) {
+      nb.innerHTML = '';
+      nb.hidden = items.length === 0;
+      if (items.length) {
+        var head = document.createElement('p'); head.className = 'nb-head'; head.textContent = 'お知らせ';
+        var ul = document.createElement('ul'); ul.className = 'nb-list';
+        var SHOW = 3;
+        items.forEach(function(it, i){
+          var li = document.createElement('li'); li.className = 'nb-item nb-' + it.kind + (i >= SHOW ? ' nb-more' : '');
+          if (it.date) { var dt = document.createElement('span'); dt.className = 'nb-date'; dt.textContent = it.date; li.appendChild(dt); }
+          if (it.kind !== 'info') { var tg = document.createElement('span'); tg.className = 'nb-tag'; tg.textContent = it.kind === 'closed' ? 'お休み' : '時間変更'; li.appendChild(tg); }
+          var tx = document.createElement('span'); tx.className = 'nb-text'; tx.textContent = it.text; li.appendChild(tx);
+          ul.appendChild(li);
+        });
+        nb.appendChild(head); nb.appendChild(ul);
+        if (items.length > SHOW) {
+          var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'nb-toggle';
+          btn.textContent = 'ほか' + (items.length - SHOW) + '件を見る';
+          btn.onclick = function(){ var open = nb.classList.toggle('nb-open'); btn.textContent = open ? '閉じる' : 'ほか' + (items.length - SHOW) + '件を見る'; };
+          nb.appendChild(btn);
+        }
+      }
+    }
   }
 
   function apply(j){
