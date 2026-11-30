@@ -823,6 +823,27 @@
   .bar .bar-btns .bar-map path{fill:#fff}
   @media (max-width:420px){.bar{gap:8px;padding-left:12px;padding-right:12px}.bar-div{display:none}.bar-status{font-size:13px;gap:8px}.bar .bar-btns .btn{padding:11px 14px;font-size:14px;gap:6px}}
   .plan-time{margin:12px 0 0;font-size:12.5px;line-height:1.7;opacity:.9;text-align:left;position:relative;z-index:1}
+
+  /* フード＆スイーツの人気メニュー（メインサイトのメニューデータから自動で表示・横にスライド） */
+  section.fs-pick{background:#F4EEE4;overflow:hidden;padding:72px 0}
+  .fs-head{position:relative;margin-bottom:20px}
+  .fs-en{display:block;font-family:Allura,"Yuji Mai",cursive;font-size:clamp(26px,7vw,38px);line-height:1;color:#C9A468;transform:rotate(-6deg);transform-origin:left bottom;margin-bottom:6px}
+  .fs-title{margin:0;font-family:var(--serif);font-weight:700;line-height:1.3;color:#1D2733;font-size:clamp(24px,6.6vw,44px)}
+  .fs-title::after{display:none}
+  .fs-title b{color:#A0652B}
+  .fs-pick .lead{margin:14px 0 0;color:#5A6068;font-size:clamp(13px,3.6vw,16px);line-height:2}
+  .fs-slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px 20px;padding:6px 24px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .fs-slider::-webkit-scrollbar{display:none}
+  .fs-card{position:relative;flex:0 0 44%;max-width:220px;scroll-snap-align:start;text-decoration:none;color:#1D2733;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 18px rgba(110,70,30,.13)}
+  @media (min-width:768px){.fs-card{flex-basis:200px}}
+  .fs-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#EADFCD}
+  .fs-card .fs-body{padding:10px 12px 12px}
+  .fs-card h3{margin:0;font-family:var(--serif);font-size:15px;line-height:1.4;font-weight:700}
+  .fs-card .fs-price{display:block;margin-top:2px;font-size:13px;color:#A0652B;font-weight:700}
+  .fs-tag{position:absolute;top:8px;left:8px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.93);color:#8A5A2B;font-size:11px;font-weight:700;letter-spacing:.04em}
+  .fs-tag.osusume{background:#C4170C;color:#fff}
+  .fs-tag.ninki{background:#E08A00;color:#fff}
+  .fs-pick .btn-sub{border-color:#B98543;color:#6B4A20}
 </style>
 </head>
 <body>
@@ -1452,6 +1473,18 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
   </div>
 </section>
 
+<section class="fs-pick" id="sweets" hidden>
+  <div class="wrap">
+    <div class="fs-head">
+      <span class="fs-en" aria-hidden="true">Food &amp; Sweets</span>
+      <h2 class="fs-title">夜カフェの<b>人気メニュー</b></h2>
+      <p class="lead">焼きたてのホットサンドや、フルーツサンド、スイーツも。<br>横にスライドして見てね。</p>
+    </div>
+    <div class="fs-slider" id="fsSlider" tabindex="0" aria-label="フード・スイーツの人気メニュー(横にスライドできます)"></div>
+    <a class="btn btn-sub" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/menu_food.html">フード＆スイーツのメニューを見る</a>
+  </div>
+</section>
+
 <section class="deep gl" id="gallery">
   <div class="wrap">
     <h2>店内ギャラリー</h2>
@@ -1967,6 +2000,41 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
   }
   S.subscribe(draw);
   draw();
+})();
+</script>
+<script>
+/* フード＆スイーツの人気メニュー：メインサイト（Cafe-Bar-Sereness）のメニューデータを使う。
+   管理画面で「おすすめ」「人気」を付けた品が先頭。足りないときは 限定 → フルーツサンド → ホットサンド → スイーツ の順で足す */
+(function(){
+  var MAIN = 'https://sereness25-cyber.github.io/Cafe-Bar-Sereness/';
+  var GAS = 'https://script.google.com/macros/s/AKfycbzQRAhDa8-BhxaB6IqsQ-hTmkAYLlu_x-5VK44U20hibIarUrgLSGz7wmZDgPgFsQKD6g/exec';
+  var sec = document.getElementById('sweets'), box = document.getElementById('fsSlider');
+  if (!sec || !box) return;
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function badges(i){ var b = [], d = String(i.description || ''), m; while ((m = /^\s*\[(おすすめ|人気)\]/.exec(d))) { b.push(m[1]); d = d.slice(m[0].length); } return b; }
+  function img(u){ var m = u.indexOf('drive.google.com') >= 0 && u.match(/[-\w]{25,}/); return m ? 'https://lh3.googleusercontent.com/d/' + m[0] + '=w500' : u; }
+  var shown = '';
+  function render(d){
+    if (!d || !d.menu) return;
+    var all = d.menu.filter(function(i){ return i.image && i.price && (i.timeMode === 'food' || i.timeMode === 'sweets' || i.timeMode === 'night'); });
+    var picks = all.filter(function(i){ return badges(i).length; });
+    ['1日数量限定', '期間限定', 'フルーツサンド', 'ホットサンド', 'スイーツ'].forEach(function(c){
+      all.forEach(function(i){ if (i.category === c && picks.indexOf(i) < 0) picks.push(i); });
+    });
+    picks = picks.slice(0, 8);
+    var html = picks.map(function(i){
+      var b = badges(i);
+      var tag = b.length ? '<span class="fs-tag ' + (b[0] === 'おすすめ' ? 'osusume' : 'ninki') + '">' + b[0] + '</span>'
+              : (/限定/.test(i.category) ? '<span class="fs-tag">' + esc(i.category) + '</span>' : '');
+      return '<a class="fs-card" href="' + MAIN + 'menu_food.html">' + tag +
+        '<img src="' + esc(img(i.image)) + '" alt="' + esc(i.name) + '" loading="lazy" referrerpolicy="no-referrer">' +
+        '<div class="fs-body"><h3>' + esc(i.name) + '</h3><span class="fs-price">' + esc(i.price) + '</span></div></a>';
+    }).join('');
+    if (picks.length < 2 || html === shown) return;
+    shown = html; box.innerHTML = html; sec.hidden = false;
+  }
+  fetch(MAIN + 'data.json', {cache: 'no-cache'}).then(function(r){ return r.ok ? r.json() : null; }).then(render).catch(function(){});
+  fetch(GAS).then(function(r){ return r.json(); }).then(render).catch(function(){});
 })();
 </script>
 </body>
