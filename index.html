@@ -2015,5 +2015,29 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
   fetch(GAS).then(function(r){ return r.json(); }).then(render).catch(function(){});
 })();
 </script>
+<script>
+/* 再読み込みしたときに、ページの途中（#reserve など）へ飛ばないようにする
+   ・ページ内のボタンで移動しても、アドレスに #〜 を付けない
+   ・再読み込みしたら、いつもページの一番上から表示する */
+(function(){
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  var reload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+  if (location.hash && reload) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (reload) window.scrollTo(0, 0);
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+})();
+</script>
 </body>
 </html>
