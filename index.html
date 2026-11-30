@@ -844,6 +844,27 @@
   .fs-tag.osusume{background:#C4170C;color:#fff}
   .fs-tag.ninki{background:#E08A00;color:#fff}
   .fs-pick .btn-sub{border-color:#B98543;color:#6B4A20}
+
+  /* ===== やさしい色味（濃い藍 → ココアブラウン、強いオレンジ → アプリコット） ===== */
+  :root{--night:#5E4A42;--deep:#52413A;--lamp:#E2A27A}
+  .deep{background:#55443D}
+  section.deep.ways{background:radial-gradient(120% 60% at 85% 0%,#7A6158 0%,#56443D 62%) !important}
+  .ways .way{background:linear-gradient(#6A5550,#55443D) !important}
+  section.price{background:linear-gradient(#F8DDC6,#F4CFB0) !important;color:#4A3226 !important;--text:#4A3226;--muted:#6E5040}
+  .plan2-alc{background:#5E4A42 !important}
+  section.price .btn-main{background:#6E5248 !important;color:#FFF7EE !important}
+  .sv{background:linear-gradient(135deg,#6E5850,#5C4943 60%,#54423C) !important}
+  section.deep.gl{background:linear-gradient(#5A4740,#4E3E37) !important}
+  .gl-tile figcaption{background:linear-gradient(to top,rgba(60,42,34,.85),rgba(60,42,34,0)) !important}
+  section.deep.closing,footer{background:#4E3E37 !important}
+  .status,.bar{background:#5E4A42 !important}
+  .hero-photo{background:#5E4A42 !important}
+  .btn-main{background:#E2A27A !important;color:#3E2618 !important}
+  .rs-submit,.in-map{background:linear-gradient(90deg,#EDB792,#DA9670) !important}
+  .today{background:linear-gradient(#EDB792,#DA9670) !important}
+  section.price .pr-l2 b{color:#C46F3C !important;text-shadow:none !important}
+  section.price .pr-script{color:rgba(180,110,70,.45) !important}
+  section.price h2::after{background:linear-gradient(90deg,#E8B48E 0 50%,#4A3226 50% 100%) !important}
 </style>
 </head>
 <body>
@@ -1033,7 +1054,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     <nav aria-label="ページ内メニュー">
       <a href="#ways">楽しみ方</a>
       <a href="#visit">料金</a>
-      <a href="#menu">メニュー</a>
+      <a href="#sweets">メニュー</a>
       <a href="#first">初めての方へ</a>
       <a href="#reserve">ご予約</a>
       <a href="#access">アクセス</a>
@@ -1106,6 +1127,18 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
 
     <p class="cn-end">それが、Café &amp; Bar Sereness。</p>
     <i class="cn-swoosh cn-swoosh-end"></i>
+  </div>
+</section>
+
+<section class="fs-pick" id="sweets" hidden>
+  <div class="wrap">
+    <div class="fs-head">
+      <span class="fs-en" aria-hidden="true">Food &amp; Sweets</span>
+      <h2 class="fs-title">夜カフェの<b>人気メニュー</b></h2>
+      <p class="lead">焼きたてのホットサンドや、フルーツサンド、スイーツも。<br>横にスライドして見てね。</p>
+    </div>
+    <div class="fs-slider" id="fsSlider" tabindex="0" aria-label="フード・スイーツの人気メニュー(横にスライドできます)"></div>
+    <a class="btn btn-sub" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/menu_food.html">フード＆スイーツのメニューを見る</a>
   </div>
 </section>
 
@@ -1237,85 +1270,6 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
       </article>
     </div>
     <a class="btn btn-main" href="#reserve">予約フォームへ</a>
-  </div>
-</section>
-
-<section class="ranking" id="menu">
-  <div class="wrap">
-    <div class="rk-head">
-      <svg class="rk-leaf" viewBox="0 0 170 270" aria-hidden="true">
-        <path d="M60 266 C70 200 100 130 150 30" fill="none" stroke="#C9A468" stroke-width="1.2"/>
-        <g fill="none" stroke="#C9A468" stroke-width="1">
-          <path d="M0 0 C8-12 24-12 34 0 C24 12 8 12 0 0Z M0 0 L34 0" transform="translate(140 52) rotate(-70) scale(1.1)"/>
-          <path d="M0 0 C8-12 24-12 34 0 C24 12 8 12 0 0Z M0 0 L34 0" transform="translate(132 84) rotate(-160)"/>
-          <path d="M0 0 C8-12 24-12 34 0 C24 12 8 12 0 0Z M0 0 L34 0" transform="translate(120 120) rotate(-40) scale(1.2)"/>
-          <path d="M0 0 C8-12 24-12 34 0 C24 12 8 12 0 0Z M0 0 L34 0" transform="translate(106 156) rotate(-165) scale(1.1)"/>
-          <path d="M0 0 C8-12 24-12 34 0 C24 12 8 12 0 0Z M0 0 L34 0" transform="translate(94 190) rotate(-35) scale(1.2)"/>
-        </g>
-        <path d="M30 40 l2 7 7 2 -7 2 -2 7 -2-7 -7-2 7-2z" fill="#C9A468"/>
-      </svg>
-      <span class="rk-popular" aria-hidden="true">Popular<br>Ranking</span>
-      <h2 class="rk-title"><span class="r1">人気No.1は</span><span class="r2">ストロベリーミルク<em>!</em></span></h2>
-      <i class="rk-swoosh" aria-hidden="true"></i>
-      <p class="lead">セレネスの実際の注文数をもとにしたランキングです。<br>横にスライドして、ほかのドリンクも見てね。</p>
-    </div>
-    <div class="slider" tabindex="0" aria-label="人気ドリンクランキング(横にスライドできます)">
-      <article class="rank first">
-        <div class="rk-photo ph" data-img="images/drink1.jpg"><span aria-hidden="true">🍓</span></div>
-        <div class="rk-shade"></div>
-        <svg class="rk-medal" viewBox="0 0 120 160" aria-hidden="true">
-            <defs>
-              <linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DC8C"/><stop offset=".5" stop-color="#D9A94B"/><stop offset="1" stop-color="#B27F2A"/></linearGradient>
-            </defs>
-            <path d="M38 22 L46 6 L54 18 L60 2 L66 18 L74 6 L82 22 Z" fill="url(#mg1)" stroke="#6B4A12" stroke-width="1"/><circle cx="46" cy="6" r="2.5" fill="#F6DC8C"/><circle cx="60" cy="2" r="2.5" fill="#F6DC8C"/><circle cx="74" cy="6" r="2.5" fill="#F6DC8C"/>
-            <circle cx="60" cy="76" r="45" fill="url(#mg1)" stroke="#6B4A12" stroke-width="1.2"/>
-            <circle cx="60" cy="76" r="37" fill="none" stroke="#6B4A12" stroke-width="1" stroke-dasharray="2 3" opacity=".7"/>
-            <text x="60" y="97" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="700" font-size="58" fill="#6B4A12">1</text>
-            <path d="M8 124 L112 114 L116 142 L12 152 Z" fill="url(#mg1)" stroke="#6B4A12" stroke-width="1"/>
-            <text x="62" y="140" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="700" font-size="17" fill="#6B4A12" transform="rotate(-5 62 140)">人気No.1</text>
-          </svg>
-        <span class="rk-en" aria-hidden="true">Strawberry Milk</span>
-        <div class="rk-text"><h3>ストロベリーミルク</h3><i></i><p>甘くてやさしい、<br>セレネスで一番人気の<br>ドリンクです。</p></div>
-        <div class="rk-bar"><span class="rk-pill">人気No.1</span><span class="rk-chev" aria-hidden="true"></span></div>
-      </article>
-      <article class="rank second">
-        <div class="rk-photo ph" data-img="images/drink2.jpg" data-size="128% auto" data-pos="100% 38%" style="background-size:128% auto;background-position:100% 38%"><span aria-hidden="true">🍯</span></div>
-        <div class="rk-shade"></div>
-        <svg class="rk-medal" viewBox="0 0 120 160" aria-hidden="true">
-            <defs>
-              <linearGradient id="mg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F3F5"/><stop offset=".5" stop-color="#C4C9D1"/><stop offset="1" stop-color="#8E95A1"/></linearGradient>
-            </defs>
-            
-            <circle cx="60" cy="76" r="45" fill="url(#mg2)" stroke="#4B5260" stroke-width="1.2"/>
-            <circle cx="60" cy="76" r="37" fill="none" stroke="#4B5260" stroke-width="1" stroke-dasharray="2 3" opacity=".7"/>
-            <text x="60" y="97" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="700" font-size="58" fill="#4B5260">2</text>
-            <path d="M8 124 L112 114 L116 142 L12 152 Z" fill="url(#mg2)" stroke="#4B5260" stroke-width="1"/>
-            <text x="62" y="140" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="700" font-size="17" fill="#4B5260" transform="rotate(-5 62 140)">人気No.2</text>
-          </svg>
-        <span class="rk-en" aria-hidden="true">Honey Lemon Sour</span>
-        <div class="rk-text"><h3>はちみつレモンサワー</h3><i></i><p>はちみつのやさしい甘みと、<br>さわやかなレモンのサワー。</p></div>
-        <div class="rk-bar"><span class="rk-pill">人気No.2</span><span class="rk-chev" aria-hidden="true"></span></div>
-      </article>
-      <article class="rank third">
-        <div class="rk-photo ph" data-img="images/drink3.jpg" data-size="128% auto" data-pos="100% 38%" style="background-size:128% auto;background-position:100% 38%"><span aria-hidden="true">🍋</span></div>
-        <div class="rk-shade"></div>
-        <svg class="rk-medal" viewBox="0 0 120 160" aria-hidden="true">
-            <defs>
-              <linearGradient id="mg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C49A"/><stop offset=".5" stop-color="#CF8F55"/><stop offset="1" stop-color="#9E6230"/></linearGradient>
-            </defs>
-            
-            <circle cx="60" cy="76" r="45" fill="url(#mg3)" stroke="#5A3416" stroke-width="1.2"/>
-            <circle cx="60" cy="76" r="37" fill="none" stroke="#5A3416" stroke-width="1" stroke-dasharray="2 3" opacity=".7"/>
-            <text x="60" y="97" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="700" font-size="58" fill="#5A3416">3</text>
-            <path d="M8 124 L112 114 L116 142 L12 152 Z" fill="url(#mg3)" stroke="#5A3416" stroke-width="1"/>
-            <text x="62" y="140" text-anchor="middle" font-family="Shippori Mincho B1,serif" font-weight="700" font-size="17" fill="#5A3416" transform="rotate(-5 62 140)">人気No.3</text>
-          </svg>
-        <span class="rk-en" aria-hidden="true">Lemon Sour</span>
-        <div class="rk-text"><h3>レモンサワー</h3><i></i><p>さっぱり飲みやすい、<br>定番のレモンサワー。</p></div>
-        <div class="rk-bar"><span class="rk-pill">人気No.3</span><span class="rk-chev" aria-hidden="true"></span></div>
-      </article>
-    </div>
-    <a class="btn btn-sub" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/menu_drink.html">メニューをすべて見る</a>
   </div>
 </section>
 
@@ -1470,18 +1424,6 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<section class="fs-pick" id="sweets" hidden>
-  <div class="wrap">
-    <div class="fs-head">
-      <span class="fs-en" aria-hidden="true">Food &amp; Sweets</span>
-      <h2 class="fs-title">夜カフェの<b>人気メニュー</b></h2>
-      <p class="lead">焼きたてのホットサンドや、フルーツサンド、スイーツも。<br>横にスライドして見てね。</p>
-    </div>
-    <div class="fs-slider" id="fsSlider" tabindex="0" aria-label="フード・スイーツの人気メニュー(横にスライドできます)"></div>
-    <a class="btn btn-sub" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/menu_food.html">フード＆スイーツのメニューを見る</a>
   </div>
 </section>
 
@@ -1641,7 +1583,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
   <div class="foot-nav">
     <a href="#ways">楽しみ方</a>
     <a href="#visit">料金</a>
-    <a href="#menu">メニュー</a>
+    <a href="#sweets">メニュー</a>
     <a href="#first">初めての方へ</a>
     <a href="#reserve">ご予約</a>
     <a href="#access">アクセス</a>
