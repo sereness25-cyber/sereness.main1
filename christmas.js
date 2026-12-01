@@ -37,6 +37,15 @@
 
   function ready(fn) { if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
   ready(function () {
+    // 0. トップの画像・背景をクリスマス用にする（メインのホームページ）
+    if (cfg.heroLogo) {
+      var lg = document.querySelector(cfg.heroLogo.sel);
+      if (lg) { lg.src = cfg.heroLogo.src; lg.removeAttribute("srcset"); }
+    }
+    if (cfg.heroBg) {
+      var hb = document.querySelector(cfg.heroBg.sel);
+      if (hb) { hb.style.background = "linear-gradient(rgba(25,12,8,.55),rgba(25,12,8,.75)), url(" + cfg.heroBg.src + ") center/cover"; }
+    }
     // 1. いちばん上のお知らせ
     var bar = document.createElement("div"); bar.className = "xm-bar";
     bar.innerHTML = '<span>🎄 <b>Merry Christmas</b>｜12/24・25は3時まで</span><a href="' + RES + '">ご予約</a>';
