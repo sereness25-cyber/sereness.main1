@@ -1439,13 +1439,13 @@
       "name": "Café & Bar Sereness",
       "slug": "cafe-bar-sereness",
       "category": "bar",
-      "description": "ボードゲームやカラオケ、お酒を楽しめる秋田のエンタメカフェ＆バーです。\nおひとり様からペア、グループでのご来店まで幅広く大歓迎。\n夜カフェとしてのご利用も◎\nコーヒー、スイーツ、ノンアルコールカクテルも豊富にご用意しております。\n気軽に立ち寄って、楽しい時間をシェアできる空間をご用意してお待ちしております。",
+      "description": "秋田市川反の夜カフェ。\n焼きたてのホットサンドやフルーツサンド、スイーツと、あたたかいコーヒーでほっとひと息つけるお店です。\nCafe Plan（ソフトドリンク飲み放題）があるので、お酒を飲まない方もお気軽にどうぞ。もちろんお酒も楽しめます。\nカラオケやボードゲーム、ダーツ、スポーツ観戦も。\nおひとり様、女性のお客様も大歓迎です。",
       "address": "秋田県秋田市大町5-2-7 SCビル2F",
       "lat": 39.714325,
       "lng": 140.115799,
-      "business_hours": "月・火・木 19:00〜1:00／金・土・祝前日 19:00〜3:00",
+      "business_hours": "月・火・木・日 19:00〜1:00／金・土・祝前日 19:00〜3:00",
       "closed_days": "水曜日",
-      "price_range": "アルコール飲み放題 男性2,650円・女性1,100円／ソフトドリンク飲み放題 男性1,100円・女性550円",
+      "price_range": "Cafe Plan：ワンドリンク制 男性30分330円＋ドリンク（12/10〜）／ソフトドリンク飲み放題 男性90分1,100円・女性時間無制限550円　Bar Plan：飲み放題 男性90分2,650円・女性時間無制限1,100円",
       "budget_level": 1,
       "payment_methods": "現金／クレジットカード／QRコード決済",
       "seats": "18",
@@ -1458,13 +1458,13 @@
         "facebook": "",
         "youtube": ""
       },
-      "website": "https://sereness25-cyber.github.io/sereness.main1/",
+      "website": "https://sereness25-cyber.github.io/Cafe-Bar-Sereness/",
       "image": "https://sereness25-cyber.github.io/sereness.main1/kawabata-data/images/drive/1_0kVZyaRyFziSmJnGKOeD8tyd9GFacJJ.webp",
-      "image_alt": "",
+      "image_alt": "Café & Bar Sereness（秋田市川反の夜カフェ）",
       "photo_permission": true,
-      "verified_at": "2026-11-09",
+      "verified_at": "2026-12-01",
       "is_published": true,
-      "updated_at": "2026-11-25T18:15:00.853Z",
+      "updated_at": "2026-12-01T04:50:56.218Z",
       "sources": [
         {
           "label": "Café & Bar Sereness 公式サイト（運営元）",
@@ -1598,7 +1598,8 @@
         }
       ],
       "gallery": [],
-      "phone": "07011479049"
+      "phone": "070-1147-9049",
+      "google_maps_url": null
     },
     {
       "id": "shop-kawabata-isariya-sakaba",
