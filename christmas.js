@@ -3,7 +3,7 @@
    ・12/26 になったら、自動で表示されなくなります */
 (function () {
   var cfg = window.XMAS || {};
-  var now = new Date(), until = new Date(cfg.until || "2026-12-26T05:00:00");   // 12/25の営業（1時まで）が終わるまで
+  var now = new Date(), until = new Date(cfg.until || "2026-12-26T05:00:00");   // 12/25の営業（3時まで）が終わるまで
   if (now >= until && !/xmas=1/.test(location.search)) return;
   var IMG = cfg.img || "img/xmas/";
   var RES = cfg.reserve || "reserve.html";
@@ -62,7 +62,7 @@
       + '<li class="off"><span>12/20（日）</span><span>臨時休業</span></li>'
       + '<li><span>12/23（水）</span><span>19:00〜1:00 ※水曜ですが営業</span></li>'
       + '<li><span>12/24（木）</span><span>19:00〜1:00</span></li>'
-      + '<li><span>12/25（金）</span><span>19:00〜1:00 ※金曜ですが1時まで</span></li>'
+      + '<li><span>12/25（金）</span><span>19:00〜3:00</span></li>'
       + '</ul>'
       + '<a class="xm-btn" href="' + RES + '">クリスマス・忘年会のご予約</a>'
       + '</div></div></div>';
