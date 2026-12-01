@@ -886,6 +886,11 @@
   .closing-inner p{margin-bottom:10px;font-size:14px;line-height:1.8}
   .closing-last{font-size:17px !important;margin:16px 0 0 !important}
   .closing::after{background:linear-gradient(to bottom,#4E3E37 0%,rgba(78,62,55,.5) 45%,#4E3E37 100%) !important}
+
+  /* 横にはみ出す飾り（葉っぱ・月・筆記体の文字など）で、スマホが横に動かないようにする */
+  html, body { max-width:100%; overflow-x:hidden; }
+  body > header, body > section, body > footer, body > .notice-bar, body > div { overflow-x:clip; }
+  @supports not (overflow:clip) { body > header, body > section, body > footer { overflow:hidden; } }
 </style>
 </head>
 <body>
