@@ -891,6 +891,7 @@
   html, body { max-width:100%; overflow-x:hidden; }
   body > header, body > section, body > footer, body > .notice-bar, body > div { overflow-x:clip; }
   @supports not (overflow:clip) { body > header, body > section, body > footer { overflow:hidden; } }
+        .from-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#C0506A;color:#fff;font-size:11px;font-weight:700;letter-spacing:.03em;vertical-align:2px;line-height:1.6;font-family:sans-serif}
 </style>
 </head>
 <body>
@@ -1322,7 +1323,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
             <div class="plan-vl"></div>
             <div><dt>女性</dt><dd>550<small>円</small></dd></div>
           </dl>
-          <p class="plan-time">男性：90分（延長 30分ごと550円）<br>女性：時間無制限<br>男性はワンドリンク制（30分330円）もあります</p>
+          <p class="plan-time">男性：90分（延長 30分ごと550円）<br>女性：時間無制限<br>男性はワンドリンク制（30分330円）もあります<span class="from-badge" data-until="2026-12-10">12/10〜</span></p>
         </div>
       </article>
     </div>
@@ -2055,5 +2056,6 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
   });
 })();
 </script>
+<script>/* 「12/10〜」などの印：その日になったら自動で消す */(function(){var t=new Date(),d=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");document.querySelectorAll(".from-badge[data-until]").forEach(function(e){if(d>=e.getAttribute("data-until"))e.remove();});})();</script>
 </body>
 </html>
