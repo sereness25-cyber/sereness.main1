@@ -898,6 +898,29 @@ views["shops:edit"] = async (el, id) => {
     </div>`;
   $$("input, textarea, select", el).forEach((x) => x.addEventListener("input", () => (dirty = true)));
   $("#back").onclick = () => go("shops");
+  // セレネス（運営元）のページだけ：公式サイトと同じ最新の情報を、ボタンひとつで入れる（保存は自分で押す）
+  if (s.slug === "cafe-bar-sereness") {
+    const OFFICIAL = {
+      "s-phone": "070-1147-9049",
+      "s-desc": "秋田市川反の夜カフェ。\n焼きたてのホットサンドやフルーツサンド、スイーツと、あたたかいコーヒーでほっとひと息つけるお店です。\nCafe Plan（ソフトドリンク飲み放題）があるので、お酒を飲まない方もお気軽にどうぞ。もちろんお酒も楽しめます。\nカラオケやボードゲーム、ダーツ、スポーツ観戦も。\nおひとり様、女性のお客様も大歓迎です。",
+      "s-hours": "月・火・木・日 19:00〜1:00／金・土・祝前日 19:00〜3:00",
+      "s-closed": "水曜日",
+      "s-price": "Cafe Plan：ワンドリンク制 男性30分330円＋ドリンク（12/10〜）／ソフトドリンク飲み放題 男性90分1,100円・女性時間無制限550円　Bar Plan：飲み放題 男性90分2,650円・女性時間無制限1,100円",
+      "s-web": "https://sereness25-cyber.github.io/Cafe-Bar-Sereness/",
+      "s-ig": "https://www.instagram.com/cafe_bar.sereness/",
+      "s-img-alt": "Café & Bar Sereness（秋田市川反の夜カフェ）"
+    };
+    const box = document.createElement("div");
+    box.className = "note";
+    box.style.cssText = "margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between";
+    box.innerHTML = '<span>セレネスの公式サイトと同じ、最新の情報（電話・紹介文・営業時間・料金・公式サイト・写真の説明）を入れられます。入れたあと、内容を見て「保存」を押してください。</span><button class="btn small" type="button" id="s-official">公式の情報を入れる</button>';
+    el.querySelector(".row.between").insertAdjacentElement("afterend", box);
+    $("#s-official").onclick = () => {
+      Object.entries(OFFICIAL).forEach(([id, v]) => { const x = $("#" + id); if (x) { x.value = v; x.dispatchEvent(new Event("input", { bubbles: true })); x.dispatchEvent(new Event("change", { bubbles: true })); } });
+      const ver = $("#s-verified"); if (ver) { const d = new Date(); ver.value = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); ver.dispatchEvent(new Event("change", { bubbles: true })); }
+      $("#s-official").textContent = "✓ 入れました（保存を押してください）";
+    };
+  }
   /* 地図：住所から Googleマップ を表示 */
   // 公開ページと同じく「店名 + 住所」で探す（住所がないときだけ緯度・経度）
   const mapQuery = () => {
