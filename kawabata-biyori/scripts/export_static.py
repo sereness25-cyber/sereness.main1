@@ -52,8 +52,6 @@ for rel in htmls:
     js = posixpath.relpath('js', base or '.')
     if 'data-kb-today=' in s:
         extra = f'<script src="{js}/kawabata-hours.js"></script><script src="{js}/kawabata-today.js"></script>'
-    if 'data-kb-hero=' in s:
-        extra += f'<script src="{js}/kawabata-hero.js"></script>'
     if 'data-kb-filter=' in s or 'data-kb-contact' in s:
         extra += f'<script src="{js}/kawabata-site.js"></script>'
     s = s.replace('</head>', FONTS + OVR + '</head>', 1).replace('</body>', MENU + extra + '</body>', 1)
