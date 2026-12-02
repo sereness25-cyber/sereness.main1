@@ -95,6 +95,7 @@
     document.body.insertBefore(bar, document.body.firstChild);
 
     // 2. 年末年始のコーナー
+    if (cfg.section === false) return snowOnly();
     var pics = T.pics.map(function (p) { return '<img src="' + IMG + p[0] + '" alt="' + p[1] + '" loading="lazy">'; }).join("");
     var sec = document.createElement("section"); sec.className = "ny-sec"; sec.id = "newyear";
     sec.innerHTML = '<div class="ny-card"><span class="ny-corner" aria-hidden="true">' + T.mark + '</span><div class="ny-inner">'
@@ -107,24 +108,27 @@
     var after = cfg.after && document.querySelector(cfg.after);
     if (after) after.insertAdjacentElement("afterend", sec); else document.body.insertBefore(sec, bar.nextSibling);
 
+    snowOnly();
+    function snowOnly() {
     // 3. 年末は雪、お正月は金色の粉雪（動きを減らす設定の人には出さない）
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var cv = document.createElement("canvas"); cv.className = "ny-snow"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
-    var ctx = cv.getContext("2d"), W, H, flakes = [], N = window.innerWidth < 600 ? 22 : 40;
-    function size() { var r = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
-    size(); addEventListener("resize", size);
-    for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, s: 0.3 + Math.random() * 0.7, d: Math.random() * 6.28 });
-    var last = performance.now();
-    (function tick(t) {
-      var dt = Math.min(50, t - last); last = t;
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = T.flake;
-      flakes.forEach(function (f) {
-        f.y += f.s * dt / 16; f.d += 0.01 * dt / 16; f.x += Math.sin(f.d) * 0.4;
-        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
-      });
-      if (!document.hidden) requestAnimationFrame(tick); else setTimeout(function () { requestAnimationFrame(tick); }, 500);
-    })(last);
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var cv = document.createElement("canvas"); cv.className = "ny-snow"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+      var ctx = cv.getContext("2d"), W, H, flakes = [], N = window.innerWidth < 600 ? 22 : 40;
+      function size() { var r = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+      size(); addEventListener("resize", size);
+      for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, s: 0.3 + Math.random() * 0.7, d: Math.random() * 6.28 });
+      var last = performance.now();
+      (function tick(t) {
+        var dt = Math.min(50, t - last); last = t;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = T.flake;
+        flakes.forEach(function (f) {
+          f.y += f.s * dt / 16; f.d += 0.01 * dt / 16; f.x += Math.sin(f.d) * 0.4;
+          if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+        });
+        if (!document.hidden) requestAnimationFrame(tick); else setTimeout(function () { requestAnimationFrame(tick); }, 500);
+      })(last);
+    }
   });
 })();

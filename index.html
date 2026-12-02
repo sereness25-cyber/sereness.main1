@@ -892,6 +892,12 @@
   body > header, body > section, body > footer, body > .notice-bar, body > div { overflow-x:clip; }
   @supports not (overflow:clip) { body > header, body > section, body > footer { overflow:hidden; } }
         .from-badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#C0506A;color:#fff;font-size:11px;font-weight:700;letter-spacing:.03em;vertical-align:2px;line-height:1.6;font-family:sans-serif}
+  .rs-cta{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:18px auto 0}
+  .rs-cta .btn{display:block;text-align:center}
+  .in-calink{display:block;margin:16px auto 6px;max-width:420px;text-align:center;padding:12px 14px;border-radius:999px;border:1px solid #C9A468;color:#8A5A2B;text-decoration:none;font-weight:700;background:#FFF8EE}
+  .pr-more{text-align:center;margin:18px 16px 0}
+  .pr-more a{color:#8A5A2B;font-weight:700}
+  .week[hidden],.in-tonight[hidden],.lc[hidden]{display:none !important}
 </style>
 </head>
 <body>
@@ -1130,7 +1136,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     <p>コーヒーとお酒、そしてエンタメ。<br>カラオケもゲームも楽しめる、<br>秋田・川反の夜カフェ。</p>
     <div class="cta">
       <a class="btn btn-main" href="#visit">料金を見る</a>
-      <a class="btn btn-sub" href="#lpCal">営業日を見る</a>
+      <a class="btn btn-sub" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/#calendar">営業日を見る</a>
     </div>
   </div>
   <div class="vertical" aria-hidden="true"><i class="vline"></i><span>夜のカフェ、はじまります</span><i class="vline"></i></div>
@@ -1328,6 +1334,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
       </article>
     </div>
   </div>
+  <p class="pr-more"><a href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/menu.html">料金・メニューをくわしく見る（公式サイト）→</a></p>
 </section>
 
 <section class="situations-sec rc" id="scenes">
@@ -1413,7 +1420,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     </details>
     <details class="fq f6">
       <summary><span class="fq-q" aria-hidden="true">Q.</span><span class="fq-t">予約はできますか?</span><span class="fq-plus" aria-hidden="true"></span></summary>
-      <p><b>A.</b><a href="#reserve">予約フォーム</a>から、LINEで予約メッセージを送れます。お電話(<a href="tel:07011479049">070-1147-9049</a>)でも受け付けています。</p>
+      <p><b>A.</b><a href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/reserve.html">公式サイトのWEB予約</a>から予約できます。お電話(<a href="tel:07011479049">070-1147-9049</a>)でも受け付けています。</p>
     </details>
   </div>
 </section>
@@ -1514,59 +1521,11 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     <div class="rs-head">
       <span class="rs-script" aria-hidden="true">Reservation</span>
       <h2 class="rs-title"><b>ご予約</b></h2>
-      <p class="rs-lead">ご希望の日時と人数を入力すると、予約メッセージが完成します。<br>そのまま、LINEで送ってください。<br><small>（入力した内容は、お店にも届きます）</small></p>
+      <p class="rs-lead">ご予約は、公式サイトのWEB予約・LINE・お電話で受け付けています。<br>予約なしでも、お気軽にどうぞ。</p>
     </div>
-
-    <form class="rs-form" id="rsvForm" novalidate>
-      <div class="rs-field">
-        <label for="rsName">お名前</label>
-        <input type="text" id="rsName" autocomplete="name" placeholder="例:山田 花子">
-      </div>
-
-      <div class="rs-row">
-        <div class="rs-field">
-          <label for="rsDate">ご来店日</label>
-          <input type="date" id="rsDate">
-        </div>
-        <div class="rs-field">
-          <label for="rsTime">ご来店時間</label>
-          <select id="rsTime"></select>
-        </div>
-      </div>
-
-      <div class="rs-field">
-        <span class="rs-label">人数</span>
-        <div class="rs-row">
-          <div class="rs-step" data-key="m">
-            <span class="who">男性</span>
-            <span class="ctl"><button type="button" data-dir="-1" aria-label="男性を減らす">−</button><output id="rsM">1</output><button type="button" data-dir="1" aria-label="男性を増やす">＋</button></span>
-          </div>
-          <div class="rs-step" data-key="f">
-            <span class="who">女性</span>
-            <span class="ctl"><button type="button" data-dir="-1" aria-label="女性を減らす">−</button><output id="rsF">1</output><button type="button" data-dir="1" aria-label="女性を増やす">＋</button></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="rs-field">
-        <label for="rsTel">お電話番号 <small>(任意)</small></label>
-        <input type="tel" id="rsTel" autocomplete="tel" inputmode="tel" placeholder="例:090-0000-0000">
-      </div>
-      <div class="rs-field">
-        <label for="rsNote">ご要望 <small>(任意)</small></label>
-        <textarea id="rsNote" rows="3" placeholder="例:誕生日のお祝い、カラオケをしたい など"></textarea>
-      </div>
-
-      <p class="rs-error" id="rsError" role="alert"></p>
-      <button type="submit" class="rs-submit">予約メッセージを作る</button>
-    </form>
-
-    <div class="rs-result" id="rsResult" hidden>
-      <h3>この内容をLINEで送ってください</h3>
-      <textarea id="rsMessage" readonly rows="10" aria-label="予約メッセージ"></textarea>
-      <button type="button" class="rs-line" id="rsLine"><span>LINEで予約を送る</span><i class="chev" aria-hidden="true"></i></button>
-      <button type="button" class="rs-copy" id="rsCopy">メッセージをコピーする</button>
-      <p class="rs-hint" id="rsHint">LINEが開いたら、送信を押して完了です。</p>
+    <div class="rs-cta">
+      <a class="btn btn-main" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/reserve.html">WEB予約する</a>
+      <a class="btn btn-sub" href="tel:07011479049">電話する 070-1147-9049</a>
     </div>
   </div>
 </section>
@@ -1589,10 +1548,11 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
       <li class="last"><span class="in-ico"><svg viewBox="0 0 32 32" fill="none" stroke="#B98543" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h5l2 7-3 2a16 16 0 0 0 7 7l2-3 7 2v5a3 3 0 0 1-3 3C14 27 5 18 5 7a3 3 0 0 1 3-3z"/></svg></span><div><a class="in-tel" href="tel:07011479049"><b>070-1147-9049</b></a><small>ご予約・お問い合わせ(営業時間内)</small></div></li>
     </ul>
 
-    <div class="week" id="week" aria-label="今週の営業時間(すべて19時から)"></div>
-    <p class="in-tonight"><i class="spk" aria-hidden="true"></i><span><b>今夜の営業: <em id="tonight">19:00〜</em></b><small>(曜日の表示は、すべて19時開店からの閉店時刻です)</small></span></p>
+    <div class="week" id="week" aria-label="今週の営業時間(すべて19時から)" hidden></div>
+    <p class="in-tonight" hidden><i class="spk" aria-hidden="true"></i><span><b>今夜の営業: <em id="tonight">19:00〜</em></b><small>(曜日の表示は、すべて19時開店からの閉店時刻です)</small></span></p>
 
-    <div class="lc" id="lpCal" aria-label="営業カレンダー">
+    <a class="in-calink" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/#calendar">📅 営業カレンダーを見る →</a>
+    <div class="lc" id="lpCal" aria-label="営業カレンダー" hidden>
       <div class="lc-head">
         <button type="button" class="lc-nav" id="lcPrev" aria-label="前の月">‹</button>
         <b id="lcTitle">営業カレンダー</b>
@@ -2057,8 +2017,8 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
 })();
 </script>
 <script>/* 「12/10〜」などの印：その日になったら自動で消す */(function(){var t=new Date(),d=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");document.querySelectorAll(".from-badge[data-until]").forEach(function(e){if(d>=e.getAttribute("data-until"))e.remove();});})();</script>
-<!-- ▼クリスマスの飾り（この2行を消すと元に戻ります） --><script>window.XMAS={after:"header.hero",img:"images/xmas/",reserve:"#reserve"};</script><script src="christmas.js?v=5"></script>
-<!-- ▼年末年始・お正月の飾り（12/26〜1/10だけ自動で出ます。この2行を消すと元に戻ります） --><script>window.NEWYEAR={after:"header.hero",img:"images/newyear/",reserve:"#reserve"};</script><script src="newyear.js?v=2"></script>
+<!-- ▼クリスマスの飾り（この2行を消すと元に戻ります） --><script>window.XMAS={after:"header.hero",img:"images/xmas/",reserve:"https://sereness25-cyber.github.io/Cafe-Bar-Sereness/reserve.html",section:false};</script><script src="christmas.js?v=6"></script>
+<!-- ▼年末年始・お正月の飾り（12/26〜1/10だけ自動で出ます。この2行を消すと元に戻ります） --><script>window.NEWYEAR={after:"header.hero",img:"images/newyear/",reserve:"https://sereness25-cyber.github.io/Cafe-Bar-Sereness/reserve.html",section:false};</script><script src="newyear.js?v=3"></script>
 <script src="track.js?v=1" data-site="sub" defer></script>
 </body>
 </html>

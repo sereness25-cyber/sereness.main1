@@ -53,6 +53,7 @@
     document.body.insertBefore(bar, document.body.firstChild);
 
     // 2. クリスマスのコーナー
+    if (cfg.section === false) return snowOnly();
     var sec = document.createElement("section"); sec.className = "xm-sec"; sec.id = "christmas";
     sec.innerHTML = '<div class="xm-card"><span class="xm-corner" aria-hidden="true">🎄</span><div class="xm-inner">'
       + '<div class="xm-hero" role="img" aria-label="雪の夜のカフェ"><div class="xm-hero-text"><div class="xm-en">Christmas at Sereness</div><h2 class="xm-ttl">クリスマスの夜も、<br>いつものセレネスで。</h2></div></div>'
@@ -70,24 +71,27 @@
     var after = cfg.after && document.querySelector(cfg.after);
     if (after) after.insertAdjacentElement("afterend", sec); else document.body.insertBefore(sec, bar.nextSibling);
 
+    snowOnly();
+    function snowOnly() {
     // 3. ふわっと降る雪（動きを減らす設定の人には出さない）
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var cv = document.createElement("canvas"); cv.className = "xm-snow"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
-    var ctx = cv.getContext("2d"), W, H, flakes = [], N = window.innerWidth < 600 ? 28 : 50;
-    function size() { var r = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
-    size(); addEventListener("resize", size);
-    for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.4, s: 0.35 + Math.random() * 0.8, d: Math.random() * 6.28 });
-    var t0 = performance.now(), last = t0;
-    (function tick(t) {
-      var dt = Math.min(50, t - last); last = t;
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "rgba(255,255,255,.85)";
-      flakes.forEach(function (f) {
-        f.y += f.s * dt / 16; f.d += 0.01 * dt / 16; f.x += Math.sin(f.d) * 0.4;
-        if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
-      });
-      if (!document.hidden) requestAnimationFrame(tick); else setTimeout(function () { requestAnimationFrame(tick); }, 500);
-    })(t0);
+      if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var cv = document.createElement("canvas"); cv.className = "xm-snow"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+      var ctx = cv.getContext("2d"), W, H, flakes = [], N = window.innerWidth < 600 ? 28 : 50;
+      function size() { var r = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+      size(); addEventListener("resize", size);
+      for (var i = 0; i < N; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.4, s: 0.35 + Math.random() * 0.8, d: Math.random() * 6.28 });
+      var t0 = performance.now(), last = t0;
+      (function tick(t) {
+        var dt = Math.min(50, t - last); last = t;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,255,255,.85)";
+        flakes.forEach(function (f) {
+          f.y += f.s * dt / 16; f.d += 0.01 * dt / 16; f.x += Math.sin(f.d) * 0.4;
+          if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+        });
+        if (!document.hidden) requestAnimationFrame(tick); else setTimeout(function () { requestAnimationFrame(tick); }, 500);
+      })(t0);
+    }
   });
 })();
