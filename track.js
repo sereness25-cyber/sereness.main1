@@ -22,6 +22,7 @@
     if (f) {
       f = decodeURIComponent(f).toLowerCase();
       if (/^(ig|insta)/.test(f)) return "インスタ";
+      if (f === "app") return "ホーム画面のアプリ";
       if (/gbp|gmb|map/.test(f)) return "Googleマップ";
       if (/line/.test(f)) return "LINE";
       if (/kawabata/.test(f)) return "かわばた日和";
