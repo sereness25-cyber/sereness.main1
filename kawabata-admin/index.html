@@ -179,6 +179,9 @@ const SERENESS = "cafe-bar-sereness";
 const SHOP_CATS = [["izakaya","居酒屋"],["bar","BAR"],["dining","ダイニング"],["karaoke","カラオケ"],["ramen","ラーメン"],["other","その他"]];
 const BUDGETS = [["","未設定"],["1","〜3,000円"],["2","3,000〜5,000円"],["3","5,000〜8,000円"],["4","8,000円〜"]];
 const STATUS = { draft: "下書き", published: "公開", scheduled: "予約公開", private: "非公開" };
+// 予約公開で、公開の時刻を過ぎたものは「公開」として扱う
+const effStatus = (a) => (a.status === "scheduled" && a.published_at && new Date(a.published_at) <= new Date() ? "published" : a.status);
+const pill = (a) => `<span class="pill ${effStatus(a)}">${STATUS[effStatus(a)]}</span>`;
 
 /* ============================================================
    小さな道具
@@ -495,7 +498,7 @@ views.home = async (el) => {
     </div>
     <section class="panel" style="margin-top:18px">
       <h2>最近更新した記事</h2>
-      <ul style="margin:0;padding-left:1.2em">${[...articles].sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 6).map((a) => `<li><button class="linkbtn" data-edit="${esc(a.id)}">${esc(a.title || "（無題）")}</button> <span class="pill ${a.status}">${STATUS[a.status]}</span></li>`).join("")}</ul>
+      <ul style="margin:0;padding-left:1.2em">${[...articles].sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 6).map((a) => `<li><button class="linkbtn" data-edit="${esc(a.id)}">${esc(a.title || "（無題）")}</button> ${pill(a)}</li>`).join("")}</ul>
     </section>`;
   bindCommon(el);
 };
@@ -524,10 +527,10 @@ views.articles = async (el) => {
     <div class="table-wrap"><table class="list"><thead><tr><th>タイトル</th><th>状態</th><th>カテゴリー</th><th>公開日時</th><th>更新</th></tr></thead><tbody id="rows"></tbody></table></div>`;
   const draw = () => {
     const st = $("#f-status").value, q = $("#f-q").value.trim();
-    const rows = articles.filter((a) => (!st || a.status === st) && (!q || (a.title || "").includes(q)));
+    const rows = articles.filter((a) => (!st || effStatus(a) === st) && (!q || (a.title || "").includes(q)));
     $("#rows").innerHTML = rows.map((a) => `<tr>
       <td><button class="linkbtn" data-edit="${esc(a.id)}">${esc(a.title || "（無題）")}</button><span class="sub">/${esc(a.slug)}</span></td>
-      <td><span class="pill ${a.status}">${STATUS[a.status]}</span></td>
+      <td>${pill(a)}</td>
       <td class="sub">${esc((a.category_slugs || []).map((s) => catName[s] || s).join("・"))}</td>
       <td class="sub">${fmt(a.published_at)}</td><td class="sub">${fmt(a.updated_at)}</td></tr>`).join("") || '<tr><td colspan="5" class="sub">該当する記事はありません。</td></tr>';
     bindCommon($("#rows"));
@@ -579,9 +582,9 @@ views["articles:edit"] = async (el, id) => {
 
       <aside class="side stack">
         <div class="panel stack">
-          <div class="row between"><span class="pill ${a.status}" id="a-pill">${STATUS[a.status]}</span><span class="sub" id="a-dirty"></span></div>
+          <div class="row between"><span class="pill ${effStatus(a)}" id="a-pill">${STATUS[effStatus(a)]}</span><span class="sub" id="a-dirty"></span></div>
           <label class="f"><span>公開設定</span>
-            <select id="a-status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${a.status === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+            <select id="a-status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${effStatus(a) === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
           <label class="f" id="a-date-wrap"><span>公開日時</span><input type="datetime-local" id="a-date" value="${toLocal(a.published_at)}"><span class="hint" id="a-date-hint"></span></label>
           <div id="a-msg"></div>
           <div class="row"><button class="btn primary" type="button" id="a-save">保存</button>
