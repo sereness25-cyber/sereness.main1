@@ -62,7 +62,7 @@
       + '<div class="xm-pics"><img src="' + IMG + 'cocoa.webp" alt="ホットココア" loading="lazy"><img src="' + IMG + 'cookies.webp" alt="クリスマスクッキー" loading="lazy"><img src="' + IMG + 'tree.webp" alt="クリスマスの店内" loading="lazy"></div>'
       + '<ul class="xm-days">'
       + '<li class="off"><span>12/20（日）</span><span>臨時休業</span></li>'
-      + '<li><span>12/23（水）</span><span>19:00〜1:00 ※水曜ですが営業</span></li>'
+      + '<li><span>12/23（水）</span><span>19:00〜1:00 臨時営業</span></li>'
       + '<li><span>12/24（木）</span><span>19:00〜1:00</span></li>'
       + '<li><span>12/25（金）</span><span>19:00〜3:00</span></li>'
       + '</ul>'
