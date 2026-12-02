@@ -40,10 +40,10 @@
     bar: '<span>🎍 年内は<b>12/30</b>まで・新年は<b>1/4</b>から</span>',
     btn: 'ご予約',
     heroBg: IMG + 'snow-street.webp',
-    secImg: 'soba.webp', secAlt: 'こたつと年越しそば',
+    secImg: 'xny-gift.webp', secAlt: '雪だるまと鏡餅のカフェテーブル',
     en: 'Thank you for this year', ttl: '今年も一年、<br>ありがとうございました。',
     txt: '寒い夜に足を運んでくださった皆さまに、心から感謝しています。<br>今年最後の夜カフェも、セレネスでゆっくりどうぞ。',
-    pics: [['cafe-snowman.webp', '年の瀬のカフェ'], ['shrine-night.webp', '雪の夜の神社'], ['kadomatsu-house.webp', '門松']],
+    pics: [['xny-lantern.webp', '年の瀬のカフェ'], ['soba.webp', '年越しそば'], ['shrine-night.webp', '雪の夜の神社']],
     cta: '年内最終営業・新年のご予約', mark: '🎍', flake: 'rgba(255,255,255,.85)'
   };
 
