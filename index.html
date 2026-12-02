@@ -10,9 +10,9 @@
 <meta property="og:title" content="夜に行けるCafe｜Café＆Bar　Sereness（秋田市川反）">
 <meta property="og:description" content="コーヒーとお酒、そしてエンタメ。秋田市川反の夜カフェ。カラオケ、ゲーム、スポーツ観戦も楽しめます。">
 <meta property="og:url" content="https://sereness25-cyber.github.io/sereness.main1/">
-<meta property="og:image" content="https://sereness25-cyber.github.io/sereness.main1/images/ogp.jpg">
-<meta property="og:image:width" content="900">
-<meta property="og:image:height" content="663">
+<meta property="og:image" content="https://sereness25-cyber.github.io/sereness.main1/images/ogp-top.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Café &amp; Bar Sereness">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
@@ -62,7 +62,7 @@
   .status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(157,180,191,.45);border-radius:999px;font-size:15px;margin-bottom:24px;background:rgba(15,25,35,.7);color:#FFFFFF}
   .dot{width:10px;height:10px;border-radius:50%;background:var(--mist)}
   .status.open .dot{background:var(--lamp);box-shadow:0 0 10px 2px rgba(240,145,63,.8)}
-  .hero-photo{grid-column:1/-1;align-self:start;position:relative;margin:0 calc(-1 * var(--gutter));aspect-ratio:1462/1076;overflow:hidden;background:#16222E}
+  .hero-photo{grid-column:1/-1;align-self:start;position:relative;margin:0 calc(-1 * var(--gutter));aspect-ratio:1494/1052;overflow:hidden;background:#16222E}
   .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
   .hero-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to top,#F7F6F2,rgba(247,246,242,0));pointer-events:none}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -1125,7 +1125,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     </nav>
   </div>
   <figure class="hero-photo">
-    <img src="images/hero-photo.webp" alt="飲むだけじゃもったいない。つながる場所 Café &amp; Bar Sereness。お酒と、音と、遊びと、そして、特別な出会いを。" width="1100" height="810">
+    <img src="images/hero-top.webp" alt="カフェで過ごす特別なひとときを。Café &amp; Bar Sereness（セレネス）秋田市川反の夜カフェ" width="1494" height="1052" fetchpriority="high">
   </figure>
   <div class="hero-copy">
     <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">営業時間を確認中</span></div>
@@ -1620,7 +1620,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
   var img = document.querySelector('.hero-photo img');
   var box = document.getElementById('conceptPhoto');
   if (img && box) {
-    box.style.backgroundImage = 'url(' + img.src + ')';
+    box.style.backgroundImage = 'url(images/hero-photo.webp)';   // コンセプトの写真は前のトップ写真から切り出す
     box.style.backgroundSize = '210%';
     box.style.backgroundPosition = '100% 82%';
   }
