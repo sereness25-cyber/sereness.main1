@@ -2057,6 +2057,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
 })();
 </script>
 <script>/* 「12/10〜」などの印：その日になったら自動で消す */(function(){var t=new Date(),d=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");document.querySelectorAll(".from-badge[data-until]").forEach(function(e){if(d>=e.getAttribute("data-until"))e.remove();});})();</script>
-<!-- ▼クリスマスの飾り（この2行を消すと元に戻ります） --><script>window.XMAS={after:"header.hero",img:"images/xmas/",reserve:"#reserve"};</script><script src="christmas.js?v=4"></script>
+<!-- ▼クリスマスの飾り（この2行を消すと元に戻ります） --><script>window.XMAS={after:"header.hero",img:"images/xmas/",reserve:"#reserve"};</script><script src="christmas.js?v=5"></script>
+<!-- ▼年末年始・お正月の飾り（12/26〜1/10だけ自動で出ます。この2行を消すと元に戻ります） --><script>window.NEWYEAR={after:"header.hero",img:"images/newyear/",reserve:"#reserve"};</script><script src="newyear.js?v=1"></script>
 </body>
 </html>

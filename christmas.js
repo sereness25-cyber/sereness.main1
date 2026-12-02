@@ -4,14 +4,15 @@
 (function () {
   var cfg = window.XMAS || {};
   var now = new Date(), until = new Date(cfg.until || "2026-12-26T05:00:00");   // 12/25の営業（3時まで）が終わるまで
-  if (now >= until && !/xmas=1/.test(location.search)) return;
+  if ((now >= until && !/xmas=1/.test(location.search)) || /ny=\d/.test(location.search)) return;
   var IMG = cfg.img || "img/xmas/";
   var RES = cfg.reserve || "reserve.html";
   var css = ''
     + ':root{--xm-red:#B3262E;--xm-green:#2F5D3A;--xm-gold:#D8B46A}'
-    + '.xm-bar{position:relative;z-index:50;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;padding:8px 12px;white-space:nowrap;background:linear-gradient(90deg,#8E1C24,#B3262E 50%,#8E1C24);color:#FFF6E8;font-size:clamp(11.5px,3.4vw,14px);line-height:1.5;text-align:center;font-family:inherit;box-shadow:0 2px 8px rgba(80,10,10,.25)}'
+    + '.xm-bar{position:relative;z-index:50;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;padding:8px 12px;white-space:nowrap;background:linear-gradient(90deg,#8E1C24,#B3262E 50%,#8E1C24);color:#FFF6E8;font-size:clamp(11px,3.2vw,14px);line-height:1.5;text-align:center;font-family:inherit;box-shadow:0 2px 8px rgba(80,10,10,.25);overflow:hidden}'
+    + '.xm-bar>span{overflow:hidden;text-overflow:ellipsis}'
     + '.xm-bar b{color:#FFE3A6;font-weight:700}'
-    + '.xm-bar a{color:#2B1006;background:#FFE3A6;border-radius:999px;padding:3px 12px;text-decoration:none;font-weight:700;font-size:12.5px;white-space:nowrap}'
+    + '.xm-bar a{flex:none;color:#2B1006;background:#FFE3A6;border-radius:999px;padding:3px 12px;text-decoration:none;font-weight:700;font-size:12.5px;white-space:nowrap}'
     + '.xm-snow{position:fixed;inset:0;pointer-events:none;z-index:40}'
     + '.xm-sec{max-width:960px;margin:28px auto;padding:0 16px;box-sizing:border-box}'
     + '.xm-card{position:relative;overflow:hidden;border-radius:18px;background:#2A1A14;color:#FFF6E8;box-shadow:0 14px 34px rgba(60,20,10,.28)}'
@@ -48,7 +49,7 @@
     }
     // 1. いちばん上のお知らせ
     var bar = document.createElement("div"); bar.className = "xm-bar";
-    bar.innerHTML = '<span>🎄 <b>Merry Christmas</b>｜イブもクリスマスも営業します</span><a href="' + RES + '">ご予約</a>';
+    bar.innerHTML = '<span>🎄 <b>Merry Christmas</b>｜24日・25日も営業</span><a href="' + RES + '">ご予約</a>';
     document.body.insertBefore(bar, document.body.firstChild);
 
     // 2. クリスマスのコーナー
