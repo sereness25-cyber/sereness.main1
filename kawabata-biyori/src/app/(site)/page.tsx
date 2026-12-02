@@ -10,6 +10,7 @@ import { Thumb } from "@/components/site/Thumb";
 import { TodayShops } from "@/components/site/TodayShops";
 import { IssueCover } from "@/components/site/IssueCover";
 import { toTodayShops } from "@/lib/today";
+import { HeroSlides } from "@/components/site/HeroSlides";
 
 export const revalidate = 60;
 
@@ -68,13 +69,19 @@ export default async function HomePage() {
   const current = issues[0];
   const newest = (a: Article, b: Article) => (b.published_at ?? b.updated_at).localeCompare(a.published_at ?? a.updated_at);
   const inIssue = current ? [...current.articles].sort(newest) : [];
-  // 巻頭特集：その号で「編集部のおすすめ」の記事。なければその号でいちばん新しい記事
-  const cover = inIssue.find((a) => a.is_featured) ?? inIssue[0] ?? featured[0];
+  // 巻頭特集：「編集部のおすすめ（特集）」にチェックした記事を全部（その号の記事が先）。なければその号でいちばん新しい記事
+  const allFeatured = await getFeaturedArticles(50);
+  const coverList: Article[] = [];
+  for (const a of [...inIssue.filter((x) => x.is_featured), ...allFeatured.filter((x) => x.is_featured).sort(newest)]) {
+    if (coverList.length >= 6) break;
+    if (!coverList.some((x) => x.id === a.id)) coverList.push(a);
+  }
+  if (!coverList.length && (inIssue[0] ?? featured[0])) coverList.push((inIssue[0] ?? featured[0])!);
   // Editor's Pick：その号のおすすめ → その号の新しい記事 → これまでのおすすめ（巻頭特集の記事は除く）
   const picks: Article[] = [];
   for (const a of [...inIssue.filter((x) => x.is_featured), ...inIssue.filter((x) => !x.is_featured), ...featured, ...latest]) {
     if (picks.length >= 3) break;
-    if (a.id !== cover?.id && !picks.some((x) => x.id === a.id)) picks.push(a);
+    if (!coverList.some((c) => c.id === a.id) && !picks.some((x) => x.id === a.id)) picks.push(a);
   }
   // 連載の最新回（いまは「川反さんぽ」）
   const person = series[0];
@@ -85,40 +92,12 @@ export default async function HomePage() {
     <>
       {/* 巻頭特集 */}
       <section className="mx-auto max-w-[1200px] md:px-6 md:pt-4">
-        <div className="relative min-h-[440px] overflow-hidden bg-cocoa md:min-h-[540px]">
-          <div className="absolute inset-y-0 right-0 w-full md:w-[62%]">
-            <Image src={PHOTOS.hero.src} alt="" fill priority sizes="(min-width:1200px) 750px, 100vw" className="object-cover object-right" />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#2a1a19]/90 via-[#2a1a19]/55 to-transparent md:from-cocoa md:from-40% md:via-cocoa/70 md:via-55%" />
-          <div className="relative flex min-h-[440px] flex-col justify-center px-6 py-10 text-white md:min-h-[540px] md:px-14">
-            <p className="w-fit border border-white/80 px-3 py-1 font-mincho text-sm tracking-[0.2em]">
-              {current && <span className="mr-2 font-en italic tracking-[0.08em]">VOL.{String(current.vol).padStart(2, "0")}</span>}巻頭特集
-            </p>
-            <h1 className="mt-5 font-mincho text-[2.6rem] font-medium leading-[1.2] tracking-[0.04em] drop-shadow md:text-[4rem]">
-              今夜、
-              <br />
-              川反に
-              <br />
-              行きたくなる。
-            </h1>
-            {cover ? (
-              <p className="mt-4 max-w-md font-mincho text-[1rem] font-bold leading-[1.8] tracking-[0.08em] text-white/95 md:text-[1.15rem]">{cover.title}</p>
-            ) : (
-              <p className="mt-4 font-mincho text-[0.95rem] leading-[1.9] tracking-[0.12em] text-white/95 md:text-[1.05rem]">
-                お酒、食、そして人。
-                <br />
-                この街が愛される理由を、
-                <br />
-                編集部がたどります。
-              </p>
-            )}
-            {cover && (
-              <Link href={`/articles/${cover.slug}`} className="mt-6 inline-flex min-h-12 w-fit items-center gap-6 bg-blush px-8 font-mincho font-bold tracking-[0.2em] text-white transition hover:brightness-110">
-                特集を読む <Arrow />
-              </Link>
-            )}
-          </div>
-        </div>
+        <h1 className="sr-only">かわばた日和 ― 今夜、川反に行きたくなる。</h1>
+        <HeroSlides
+          vol={current ? `VOL.${String(current.vol).padStart(2, "0")}` : ""}
+          fallbackImg={PHOTOS.hero.src}
+          slides={coverList.map((a) => ({ href: `/articles/${a.slug}`, title: a.title, img: a.thumbnail || PHOTOS.hero.src, alt: a.thumbnail ? a.thumbnail_alt : "" }))}
+        />
       </section>
 
       {/* 本日営業のお店 */}
