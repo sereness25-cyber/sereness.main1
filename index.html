@@ -1354,7 +1354,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
         </defs>
         <circle cx="250" cy="96" r="120" fill="url(#rcGlow)"/>
         <mask id="rcFade"><radialGradient id="rcFadeG"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><circle cx="256" cy="92" r="80" fill="url(#rcFadeG)"/></mask>
-        <image href="images/cafe.webp" x="160" y="12" width="200" height="164" preserveAspectRatio="xMidYMid slice" mask="url(#rcFade)"/>
+        <image id="rcPhoto" href="images/cafe.webp" x="160" y="12" width="200" height="164" preserveAspectRatio="xMidYMid slice" mask="url(#rcFade)"/>
         <g transform="translate(54 -30) scale(.6)"><circle cx="200" cy="104" r="46" fill="#F6CF8A" opacity=".45" filter="url(#rcSoft)"/>
         <path d="M214 56a50 50 0 1 0 22 92a42 42 0 1 1 -22 -92z" fill="url(#rcMoonG)"/>
         <path d="M214 56a50 50 0 1 0 22 92" fill="none" stroke="#FFF6E2" stroke-width="1.2" opacity=".7"/></g>
@@ -1367,6 +1367,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
         </g>
         <g fill="#E9BE6E" opacity=".7"><circle cx="150" cy="88" r="1.6"/><circle cx="246" cy="182" r="1.4"/><circle cx="300" cy="196" r="1.2"/><circle cx="104" cy="70" r="1.2"/></g>
       </svg>
+      <script>/* 右上の写真：クリスマス期間（12/25の営業が終わるまで）はクリスマスの写真 */(function(){var i=document.getElementById('rcPhoto');if(i&&new Date()<new Date('2026-12-26T05:00:00'))i.setAttribute('href','images/rc-xmas.webp');})();</script>
       <span class="rc-script" aria-hidden="true">Recommended</span><svg class="rc-swash" viewBox="0 0 170 80" aria-hidden="true"><path d="M2 60 C40 70 90 62 120 36 C134 22 146 14 150 22 C154 30 142 40 132 36" fill="none" stroke="#D2A25A" stroke-width="1.6" stroke-linecap="round"/><path d="M130 30 C122 8 144 2 150 16 C156 2 178 10 166 30 C160 40 150 46 150 46 C150 46 138 40 130 30Z" fill="none" stroke="#D2A25A" stroke-width="1.6" stroke-linejoin="round" transform="translate(-8 4) scale(.92)"/></svg>
       <h2 class="rc-title">こんな方に<b>おすすめ</b><i>!</i></h2>
       <i class="rc-swoosh" aria-hidden="true"></i>
