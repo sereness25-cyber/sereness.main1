@@ -607,6 +607,16 @@ views["articles:edit"] = async (el, id) => {
             <div style="max-height:160px;overflow:auto">${shops.map((s) => `<label class="check"><input type="checkbox" name="shop" value="${esc(s.slug)}" ${a.shop_slugs.includes(s.slug) ? "checked" : ""}><span>${esc(s.name)}</span></label>`).join("")}</div>
           </fieldset>
           <label class="check"><input type="checkbox" id="a-featured" ${a.is_featured ? "checked" : ""}><span>編集部のおすすめ（特集）に表示</span></label>
+          <div id="a-hero-box" class="stack" style="border:1px dashed #d9c3c6;border-radius:10px;padding:10px 12px;margin:2px 0 4px" ${a.is_featured ? "" : "hidden"}>
+            <p class="flabel" style="margin:0">トップの「巻頭特集」の表示（任意）</p>
+            <p class="hint" style="margin:0">空欄のときは自動です。大きい文字＝記事タイトルの「―」より前、写真＝アイキャッチ画像。</p>
+            <label class="f"><span>大きい文字</span><textarea id="a-hero-title" rows="3" maxlength="40" placeholder="例：冬の川反で、&#10;忘年会。">${esc(a.hero_title || "")}</textarea><span class="hint">改行した所で、行が分かれます。短いほどきれいです（1行7文字くらいまで）。</span></label>
+            <div><span class="flabel">写真</span>
+              <img class="thumb" id="a-hero-img" alt="" ${a.hero_photo ? `src="${esc(a.hero_photo)}"` : "hidden"}>
+              <div class="row" style="margin-top:6px"><button class="btn small" type="button" id="a-hero-btn">${a.hero_photo ? "変更" : "写真を選ぶ"}</button><button class="btn small" type="button" id="a-hero-del" ${a.hero_photo ? "" : "hidden"}>自動に戻す</button></div>
+              <input type="file" id="hero-file" accept="image/jpeg,image/png,image/webp" hidden>
+            </div>
+          </div>
           <label class="check"><input type="checkbox" id="a-sponsored" ${a.is_sponsored ? "checked" : ""}><span>広告・タイアップ記事（「PR」を表示）</span></label>
         </div>
         <div class="panel stack">
@@ -730,6 +740,17 @@ views["articles:edit"] = async (el, id) => {
     catch (err) { status("画像を追加できませんでした：" + err.message, "err", 6000); }
   });
 
+  /* 巻頭特集の文字・写真（特集にチェックしたときだけ出す） */
+  $("#a-featured").addEventListener("change", (e) => { $("#a-hero-box").hidden = !e.target.checked; });
+  $("#a-hero-title").addEventListener("input", mark);
+  $("#a-hero-btn").onclick = () => $("#hero-file").click();
+  $("#a-hero-del").onclick = () => { a.hero_photo = null; $("#a-hero-img").hidden = true; $("#a-hero-del").hidden = true; $("#a-hero-btn").textContent = "写真を選ぶ"; mark(); };
+  $("#hero-file").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try { status("写真をアップロードしています…"); const up = await uploadImage(f); a.hero_photo = up.url; const img = $("#a-hero-img"); img.src = up.preview; img.hidden = false; $("#a-hero-del").hidden = false; $("#a-hero-btn").textContent = "変更"; mark(); status("巻頭特集の写真を設定しました。保存すると反映されます。", "ok", 5000); }
+    catch (err) { status("写真を追加できませんでした：" + err.message, "err", 6000); }
+  });
+
   /* 保存 */
   $("#a-save").onclick = async () => {
     const msg = $("#a-msg"); msg.innerHTML = "";
@@ -754,6 +775,7 @@ views["articles:edit"] = async (el, id) => {
       thumbnail_alt: $("#a-thumb-alt").value.trim(), thumbnail_is_ai: $("#a-thumb-ai").checked,
       seo_title: $("#a-seot").value.trim(), seo_description: $("#a-seod").value.trim(), focus_keyword: $("#a-kw").value.trim(),
       is_featured: $("#a-featured").checked, is_sponsored: $("#a-sponsored").checked,
+      hero_title: $("#a-hero-title").value.replace(/\r/g, "").trim().slice(0, 40), hero_photo: a.hero_photo || null,
       category_slugs: $$('input[name="cat"]:checked', el).map((x) => x.value),
       shop_slugs: $$('input[name="shop"]:checked', el).map((x) => x.value),
       tags: names.map((n) => known.get(n) || (() => { const s = tagSlug(n); return { id: "tag-" + s, slug: s, name: n }; })()),

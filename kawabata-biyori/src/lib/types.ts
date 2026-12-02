@@ -28,6 +28,10 @@ export type Article = {
   seo_description: string;
   focus_keyword: string;
   is_featured: boolean;
+  /** トップの巻頭特集に出す大きい文字（空なら記事タイトルから自動） */
+  hero_title?: string;
+  /** トップの巻頭特集の写真（空ならアイキャッチ → 既定の写真） */
+  hero_photo?: string | null;
   is_sponsored: boolean;
   categories: Category[];
   tags: Tag[];

@@ -70,6 +70,16 @@ export default async function HomePage() {
   const inIssue = current ? [...current.articles].sort(newest) : [];
   // 巻頭特集：その号で「編集部のおすすめ」の記事。なければその号でいちばん新しい記事
   const cover = inIssue.find((a) => a.is_featured) ?? inIssue[0] ?? featured[0];
+  // 巻頭特集の大きい文字と写真：管理画面で入れたもの → 自動（タイトルの「―」より前・アイキャッチ） → これまでの表示
+  const heroManual = (cover?.hero_title ?? "").trim();
+  const parts = cover ? cover.title.split(/\s*[―—｜|]\s*/) : [];
+  const heroLines = heroManual
+    ? heroManual.split(/\n+/)
+    : parts.length > 1 && parts[0].length <= 16
+      ? [parts[0]]
+      : ["今夜、", "川反に", "行きたくなる。"];
+  const heroSub = !cover ? "" : heroManual ? cover.title : parts.length > 1 && parts[0].length <= 16 ? parts.slice(1).join(" ― ") : cover.title;
+  const heroImg = cover?.hero_photo || cover?.thumbnail || PHOTOS.hero.src;
   // Editor's Pick：その号のおすすめ → その号の新しい記事 → これまでのおすすめ（巻頭特集の記事は除く）
   const picks: Article[] = [];
   for (const a of [...inIssue.filter((x) => x.is_featured), ...inIssue.filter((x) => !x.is_featured), ...featured, ...latest]) {
@@ -87,7 +97,7 @@ export default async function HomePage() {
       <section className="mx-auto max-w-[1200px] md:px-6 md:pt-4">
         <div className="relative min-h-[440px] overflow-hidden bg-cocoa md:min-h-[540px]">
           <div className="absolute inset-y-0 right-0 w-full md:w-[62%]">
-            <Image src={PHOTOS.hero.src} alt="" fill priority sizes="(min-width:1200px) 750px, 100vw" className="object-cover object-right" />
+            <Image src={heroImg} alt="" fill priority sizes="(min-width:1200px) 750px, 100vw" className="object-cover object-right" />
           </div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#2a1a19]/90 via-[#2a1a19]/55 to-transparent md:from-cocoa md:from-40% md:via-cocoa/70 md:via-55%" />
           <div className="relative flex min-h-[440px] flex-col justify-center px-6 py-10 text-white md:min-h-[540px] md:px-14">
@@ -95,14 +105,12 @@ export default async function HomePage() {
               {current && <span className="mr-2 font-en italic tracking-[0.08em]">VOL.{String(current.vol).padStart(2, "0")}</span>}巻頭特集
             </p>
             <h1 className="mt-5 font-mincho text-[2.6rem] font-medium leading-[1.2] tracking-[0.04em] drop-shadow md:text-[4rem]">
-              今夜、
-              <br />
-              川反に
-              <br />
-              行きたくなる。
+              {heroLines.map((l, i) => (
+                <span key={i} className="block">{l}</span>
+              ))}
             </h1>
             {cover ? (
-              <p className="mt-4 max-w-md font-mincho text-[1rem] font-bold leading-[1.8] tracking-[0.08em] text-white/95 md:text-[1.15rem]">{cover.title}</p>
+              <p className="mt-4 max-w-md font-mincho text-[1rem] font-bold leading-[1.8] tracking-[0.08em] text-white/95 md:text-[1.15rem]">{heroSub}</p>
             ) : (
               <p className="mt-4 font-mincho text-[0.95rem] leading-[1.9] tracking-[0.12em] text-white/95 md:text-[1.05rem]">
                 お酒、食、そして人。
