@@ -419,7 +419,8 @@
   .w-swoosh{position:relative;display:block;width:min(86%,540px);height:3px;margin:8px 0 26px;background:linear-gradient(90deg,transparent,#D8B070 30%,#D8B070 70%,transparent);border-radius:999px;transform:rotate(-1.5deg)}
   .ways .lead{position:relative;margin:0 0 26px;padding-left:14px;border-left:2px solid #C9A468;font-family:var(--serif);font-size:clamp(14px,3.8vw,18px);line-height:1.9;color:#D5DBDC}
 
-  .ways-grid{gap:14px}
+  .ways-grid{gap:14px;grid-auto-rows:1fr;align-items:stretch}
+  .ways-grid .way{height:100%}
   .ways-grid .way{border-radius:20px;border:1px solid rgba(214,174,106,.75);background:linear-gradient(#142233,#0C1722);box-shadow:inset 0 0 0 1px rgba(214,174,106,.12),0 10px 30px rgba(0,0,0,.35)}
   .ways-grid .way:hover{border-color:#F0C27A}
   .ways-grid .way::after{content:"+";top:10px;right:10px;width:34px;height:34px;font-size:24px;font-weight:300;background:#E0B070;color:#1A1405;z-index:3}
@@ -1242,7 +1243,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
         <span class="way-photo" data-img="images/sweets.jpg"><span aria-hidden="true">🍰</span><span class="way-en" aria-hidden="true">Sweets</span></span>
         <span class="way-body">
           <svg class="way-ico" viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 36h36V24H6z"/><path d="M6 24L34 12l8 12"/><circle cx="34" cy="9" r="2.500"/></svg>
-          <span class="way-text"><span class="way-title">スイーツ</span><span class="way-short">ホットサンドやフルーツサンド</span></span>
+          <span class="way-text"><span class="way-title">スイーツ</span><span class="way-short">サンドや甘いもの</span></span>
           <span class="way-chev" aria-hidden="true"></span>
         </span>
       </button>
@@ -1266,7 +1267,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
         <span class="way-photo" data-img="images/sports.jpg"><span aria-hidden="true">📺</span><span class="way-en" aria-hidden="true">Sports</span></span>
         <span class="way-body">
           <svg class="way-ico" viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="25" rx="3.500"/><path d="M15 41h18M24 34v7"/><path d="M18 17l6 4 6-4"/></svg>
-          <span class="way-text"><span class="way-title">スポーツ観戦</span><span class="way-short">みんなで観て、みんなで応援</span></span>
+          <span class="way-text"><span class="way-title">スポーツ</span><span class="way-short">みんなで観て応援</span></span>
           <span class="way-chev" aria-hidden="true"></span>
         </span>
       </button>
