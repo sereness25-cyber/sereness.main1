@@ -733,6 +733,7 @@
 
   /* ===== こんな方におすすめ(第2版) ===== */
   .rc-moon{right:-34px;top:-70px;width:min(70%,360px);overflow:visible}
+  @media (max-width:600px){.rc-moon{width:58%;right:-26px;top:-62px}}
   .rc-script{display:inline-block;font-size:clamp(46px,14vw,84px);margin:0 0 -6px 4px;color:#C98A3E}
   .rc-swash{position:absolute;left:min(62%,300px);top:2px;width:min(26%,140px);height:auto;pointer-events:none}
   .rc-title{font-size:clamp(34px,10.4vw,74px)}
@@ -1349,8 +1350,10 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
           <linearGradient id="rcMoonG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".55" stop-color="#EBC37A"/><stop offset="1" stop-color="#C98F3E"/></linearGradient>
           <filter id="rcSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
         </defs>
-        <circle cx="222" cy="86" r="96" fill="url(#rcGlow)"/>
-        <g transform="translate(18 -26)"><circle cx="200" cy="104" r="46" fill="#F6CF8A" opacity=".45" filter="url(#rcSoft)"/>
+        <circle cx="250" cy="96" r="120" fill="url(#rcGlow)"/>
+        <mask id="rcFade"><radialGradient id="rcFadeG"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><circle cx="256" cy="92" r="80" fill="url(#rcFadeG)"/></mask>
+        <image href="images/cafe.webp" x="160" y="12" width="200" height="164" preserveAspectRatio="xMidYMid slice" mask="url(#rcFade)"/>
+        <g transform="translate(54 -30) scale(.6)"><circle cx="200" cy="104" r="46" fill="#F6CF8A" opacity=".45" filter="url(#rcSoft)"/>
         <path d="M214 56a50 50 0 1 0 22 92a42 42 0 1 1 -22 -92z" fill="url(#rcMoonG)"/>
         <path d="M214 56a50 50 0 1 0 22 92" fill="none" stroke="#FFF6E2" stroke-width="1.2" opacity=".7"/></g>
         <g stroke="#D9B27A" stroke-width=".8" opacity=".75"><path d="M268 0V70"/><path d="M290 0V118"/><path d="M128 0V36"/></g>
