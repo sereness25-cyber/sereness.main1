@@ -925,6 +925,17 @@
   .rc-row h3,.rc-text h3{color:#3E2A20 !important}
   .headline h1,.hero-copy h1,.hero-copy p{color:#3E2A20 !important}
   .hero-copy h1 .script,.headline .script{color:#C98A3E !important}
+
+  /* 今の混み具合 */
+  .crowd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-14px 0 22px;padding:9px 14px;border-radius:14px;background:#fff;border:1px solid #E8D5B8;box-shadow:0 4px 12px rgba(120,70,30,.08);font-size:13px;color:#5A4A42;width:fit-content;max-width:100%}
+  .crowd[hidden]{display:none}
+  .crowd i{width:10px;height:10px;border-radius:50%;flex:none}
+  .crowd b{font-size:15px;color:#3E2A20}
+  .crowd span{color:#8A6A55;font-size:12px}
+  .crowd.c-low i{background:#5BAE6A;box-shadow:0 0 8px rgba(91,174,106,.7)}
+  .crowd.c-mid i{background:#E6B43C;box-shadow:0 0 8px rgba(230,180,60,.7)}
+  .crowd.c-high i{background:#E0783C;box-shadow:0 0 8px rgba(224,120,60,.7)}
+  .crowd.c-full i{background:#C8506A;box-shadow:0 0 8px rgba(200,80,106,.7)}
 </style>
 </head>
 <body>
@@ -1028,6 +1039,19 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     if (stt) stt.textContent = text;
     if (bt) bt.textContent = text;
     if (st) st.classList.toggle('open', isOpen);
+    // 今の混み具合（管理画面のボタンで切りかえ。3時間たつか、営業時間外なら出さない）
+    var cw = document.getElementById('crowd'), cm = String(C.notice || '').match(/^@混み\|(\w+)\|(\S+)$/m);
+    if (cw) {
+      var CROWD = { low: ['すいています', 'ゆったり過ごせます'], mid: ['ほどよく', 'お席あります'], high: ['混んでいます', 'お待ちいただくことがあります'], full: ['満席です', 'お電話でご確認ください'] };
+      var ago = cm ? Date.now() - new Date(cm[2]).getTime() : 0;   // 本当の時刻でくらべる
+      var ok = cm && CROWD[cm[1]] && isOpen && ago < 3 * 3600 * 1000 && ago > -600000;
+      cw.hidden = !ok;
+      if (ok) {
+        var mins = Math.max(0, Math.round(ago / 60000));
+        cw.className = 'crowd c-' + cm[1];
+        cw.innerHTML = '<i></i><b>' + CROWD[cm[1]][0] + '</b><span>' + CROWD[cm[1]][1] + '・' + (mins < 1 ? 'たった今' : mins < 60 ? mins + '分前' : Math.floor(mins / 60) + '時間前') + 'の情報</span>';
+      }
+    }
     if (bs) bs.classList.toggle('open', isOpen);
 
     var base = now.getHours() < 6 ? yday : today, bH = hoursFor(base);
@@ -1066,7 +1090,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     // お知らせ（1行1件。「2026-12-20|本文」は、その日が終わったら出さない）
     var tkey = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
     String(C.notice || '').split(/\n/).forEach(function(l){
-      l = l.trim(); if (!l) return;
+      l = l.trim(); if (!l || /^@混み\|/.test(l)) return;
       var m = l.match(/^(\d{4}-\d{2}-\d{2})\|([\s\S]*)$/);
       if (m) { if (m[1] < tkey || !m[2].trim()) return; l = m[2].trim(); }
       items.push({date: '', text: l, kind: 'info'});
@@ -1180,6 +1204,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
   </figure>
   <div class="hero-copy">
     <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">営業時間を確認中</span></div>
+    <p class="crowd" id="crowd" hidden aria-live="polite"></p>
     <div class="headline">
       <h1><span class="l1"><span class="k">いつもの</span>夜<span class="k">に、</span></span><span class="script">ちょっと</span><span class="l3">特別<span class="k">な</span>時間<span class="k">を</span>。</span></h1>
     </div>

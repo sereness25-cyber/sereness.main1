@@ -132,6 +132,17 @@
   .nt-row .nt-del{border:0;background:none;color:#B9564A;font-weight:700;cursor:pointer;padding:6px}
   .nt-row.expired{opacity:.55}
   .nt-row .nt-exp{color:#B9564A;font-size:12px;font-weight:700}
+
+  .crowd-box{max-width:640px;margin:10px auto 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;box-sizing:border-box}
+  .cb-ttl{margin:0 0 8px;font-weight:700;color:#3E2A20}
+  .cb-ttl small{display:block;font-weight:400;font-size:12px;color:#8A6A55}
+  .cb-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .cb-btns button{padding:12px 2px;border:1px solid var(--line);border-radius:12px;background:#FFFCF7;font:inherit;font-size:12.5px;font-weight:700;color:#3E2A20;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+  .cb-btns button i{width:14px;height:14px;border-radius:50%;background:#ddd}
+  .cb-btns [data-c=low] i{background:#5BAE6A}.cb-btns [data-c=mid] i{background:#E6B43C}.cb-btns [data-c=high] i{background:#E0783C}.cb-btns [data-c=full] i{background:#C8506A}
+  .cb-btns [data-c=""] i{background:transparent;border:1px dashed #bbb}
+  .cb-btns button.on{background:#3E2A20;color:#FFF7EE;border-color:#3E2A20}
+  .cb-now{margin:8px 0 0;font-size:12px;color:#8A6A55}
 </style>
 </head>
 <body>
@@ -145,6 +156,17 @@
   <button type="button" data-t="notice">📢 お知らせ</button>
   <button type="button" data-t="photo">🖼 写真</button>
 </nav>
+<div class="crowd-box">
+  <p class="cb-ttl">今の混み具合 <small>押すと、すぐページに出ます（3時間で自動で消えます）</small></p>
+  <div class="cb-btns">
+    <button type="button" data-c="low"><i></i>すいてる</button>
+    <button type="button" data-c="mid"><i></i>ほどよく</button>
+    <button type="button" data-c="high"><i></i>混んでる</button>
+    <button type="button" data-c="full"><i></i>満席</button>
+    <button type="button" data-c="">出さない</button>
+  </div>
+  <p class="cb-now" id="crowdNow"></p>
+</div>
 <main>
   <p class="warn" id="oldServer" hidden><b>Apps Script が古いバージョンのままです。</b><br>このままだと、人気メニューと店内ギャラリーの変更は保存されません。Apps Script の Code.gs を新しいものに置き換えて、「デプロイを管理」→ 編集 →「新バージョン」でデプロイしてください。</p>
   <section data-t="hours">
@@ -537,6 +559,7 @@ function fill(sch){
   refreshCal();
   $('notice').value = state.notice || '';
   if (typeof noticeRender === 'function') noticeRender(noticeParse(state.notice));
+  if (typeof crowdShow === 'function') crowdShow();
   $('hoursNote').value = typeof state.hoursNote === 'string' ? state.hoursNote : '';
   if (sch && sch.content && sch.content.ranking) cont = JSON.parse(JSON.stringify(sch.content));
   renderContent();
@@ -734,7 +757,12 @@ window.addEventListener('beforeunload', function(e){ if (unsaved) { e.preventDef
 /* ===== お知らせ（いくつでも・この日まで表示） =====
    保存のときは1つの文にまとめる（1行1件。期限があるときは「2026-12-20|本文」の形） */
 function noticeParse(str){
-  return String(str || '').split(/\n/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){
+  crowd = null;
+  return String(str || '').split(/\n/).map(function(l){ return l.trim(); }).filter(function(l){
+    var m = l.match(/^@混み\|(\w*)\|(\S+)$/);
+    if (m) { crowd = { lv: m[1], at: m[2] }; return false; }
+    return !!l;
+  }).map(function(l){
     var m = l.match(/^(\d{4}-\d{2}-\d{2})\|([\s\S]*)$/);
     return m ? { until: m[1], text: m[2] } : { until: '', text: l };
   });
@@ -748,7 +776,8 @@ function noticeRows(){
   });
 }
 function noticeSync(){
-  var v = noticeJoin(noticeRows());
+  var v = noticeJoin(noticeRows()), cl = (typeof crowdLine === 'function') ? crowdLine() : '';
+  if (cl) v = v ? v + '\n' + cl : cl;
   $('notice').value = v;
   var n = v.length;
   $('noticeLen').textContent = '合計 ' + n + ' / 300文字' + (n > 300 ? '（多すぎます。300文字をこえた分は保存されません）' : '');
@@ -777,6 +806,22 @@ $('noticeList').addEventListener('click', function(e){
   var list = noticeRows(); list.splice(idx, 1); noticeRender(list);
   markDirty(); unsaved = true;
   var b = document.querySelector('#tabs button[data-t="notice"]'); if (b && !b.querySelector('.dot')) b.insertAdjacentHTML('beforeend', '<span class="dot" aria-label="未保存"></span>');
+});
+
+/* ===== 今の混み具合（お知らせの文の中に「@混み|レベル|時刻」として保存） ===== */
+var CROWD_NAME = { low: 'すいています', mid: 'ほどよく', high: '混んでいます', full: '満席' };
+var crowd = null;   // {lv, at}
+function crowdLine(){ return crowd && crowd.lv ? '@混み|' + crowd.lv + '|' + crowd.at : ''; }
+function crowdShow(){
+  Array.prototype.forEach.call(document.querySelectorAll('.cb-btns button'), function(b){ b.classList.toggle('on', !!crowd && crowd.lv === b.dataset.c && (Date.now() - new Date(crowd.at)) < 3 * 3600 * 1000); });
+  var live = crowd && crowd.lv && (Date.now() - new Date(crowd.at)) < 3 * 3600 * 1000;
+  $('crowdNow').textContent = live ? '今の表示：' + CROWD_NAME[crowd.lv] + '（' + stamp(crowd.at) + ' に変更）' : '今は表示していません';
+}
+Array.prototype.forEach.call(document.querySelectorAll('.cb-btns button'), function(b){
+  b.addEventListener('click', function(){
+    crowd = b.dataset.c ? { lv: b.dataset.c, at: new Date().toISOString() } : null;
+    crowdShow(); noticeSync(); save();
+  });
 });
 $('syncMain').addEventListener('click', syncFromMain);
 $('save').addEventListener('click', save);
