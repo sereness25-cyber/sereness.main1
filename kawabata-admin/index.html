@@ -152,6 +152,7 @@ table.list tr:hover td { background: #fbf9f6; }
   <nav class="tabs" role="tablist" aria-label="管理メニュー">
     <button role="tab" data-view="home">ダッシュボード</button>
     <button role="tab" data-view="articles">記事</button>
+    <button role="tab" data-view="ideas">記事ネタ</button>
     <button role="tab" data-view="shops">お店</button>
     <button role="tab" data-view="events">イベント</button>
     <button role="tab" data-view="contacts">お問い合わせ</button>
@@ -166,6 +167,7 @@ table.list tr:hover td { background: #fbf9f6; }
 
 <script src="../kawabata/js/kawabata-hours.js"></script>
 <script src="hours-editor.js"></script>
+<script src="ideas.js?v=1"></script>
 <script>
 "use strict";
 /* ============================================================
@@ -539,14 +541,70 @@ views.articles = async (el) => {
   bindCommon(el); draw();
 };
 
+/* ============================================================
+   記事ネタ（月ごとのテーマ → 下書き → 新しい記事として開く）
+   ============================================================ */
+const kbDraft = (it) => {
+  const h = (t) => esc(t).replace(/\n/g, "<br>");
+  return {
+    title: it.title, slug: "kawabata-" + it.id, excerpt: it.lead, focus_keyword: it.kw,
+    seo_title: it.title.replace(/\s*―.*$/, "") + "｜秋田・川反のガイド",
+    seo_description: it.lead.slice(0, 110),
+    category_slugs: [it.cat],
+    tags: it.tags.map((n) => { const sl = tagSlug(n); return { id: "tag-" + sl, slug: sl, name: n }; }),
+    content: `<p>${h(it.lead)}</p>\n` + it.sec.map(([t, b]) => `<h2>${esc(t)}</h2>\n<p>${h(b)}</p>`).join("\n") + `\n<div class="callout" data-callout=""><p>${h(it.tip)}</p></div>`,
+  };
+};
+views.ideas = async (el) => {
+  const [articles, cats] = await Promise.all([loadArticles(), loadCategories()]);
+  const catName = Object.fromEntries(cats.map((c) => [c.slug, c.name]));
+  const ideas = window.KB_IDEAS || [];
+  const now = new Date().getMonth() + 1, next = now % 12 + 1;
+  const order = (x) => (x.m === now ? 0 : x.m === next ? 1 : x.m === 0 ? 2 : 3);
+  const list = ideas.slice().sort((a, b) => order(a) - order(b));
+  const used = (x) => articles.find((a) => a.slug === "kawabata-" + x.id || a.title === x.title);
+  let sel = list[0] && list[0].id;
+  const draw = () => {
+    const it = ideas.find((x) => x.id === sel), d = kbDraft(it), u = used(it);
+    const label = (x) => (x.m === now ? "今月" : x.m === next ? "来月" : x.m ? x.m + "月" : "いつでも");
+    el.innerHTML = `
+      ${notices()}
+      <h1>記事ネタ</h1>
+      <p class="lead">季節やテーマごとの記事のたたき台です。選ぶと下書きが出て、「この内容で新しい記事を作る」で、そのまま編集画面が開きます。<br>おすすめは<b>月2本</b>（例：第2週と第4週）。今月・来月のネタが上に並びます。</p>
+      <style>.kb-ideas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;margin-top:12px;align-items:start}@media (max-width:820px){.kb-ideas{grid-template-columns:1fr}.kb-ideas>.panel:first-child{max-height:40vh!important}}</style>
+      <div class="kb-ideas">
+        <div class="panel stack" style="max-height:75vh;overflow:auto">
+          ${list.map((x) => `<button type="button" class="btn${x.id === sel ? " primary" : ""}" data-idea="${esc(x.id)}" style="text-align:left;white-space:normal;line-height:1.5;justify-content:flex-start;display:block;width:100%;border-radius:12px;padding:8px 12px">
+            <span style="display:block;font-size:11px;opacity:.8">${label(x)}・${esc(catName[x.cat] || x.cat)}${used(x) ? "・✓ 作成済み" : ""}</span>${esc(x.title)}</button>`).join("")}
+        </div>
+        <div class="panel stack">
+          <h2 style="margin:0">${esc(d.title)}</h2>
+          <p class="sub" style="margin:0">カテゴリー：${esc(catName[it.cat] || it.cat)}　タグ：${esc(it.tags.join("、"))}　キーワード：${esc(it.kw)}</p>
+          ${u ? `<p class="note">この記事はもう作ってあります：<button type="button" class="linkbtn" data-edit="${esc(u.id)}">${esc(u.title)}</button></p>` : ""}
+          <div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;line-height:1.8">${d.content}</div>
+          <p class="hint">（ ）の所は、取材した内容に書きかえてください。川反全体のマガジンなので、特定のお店の宣伝にならないように書くのがおすすめです。</p>
+          <button type="button" class="btn primary" id="idea-make">この内容で新しい記事を作る（下書き）</button>
+        </div>
+      </div>`;
+    el.querySelectorAll("[data-idea]").forEach((b) => (b.onclick = () => { sel = b.dataset.idea; draw(); }));
+    el.querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => go("articles:edit", b.dataset.edit)));
+    el.querySelector("#idea-make").onclick = () => {
+      const slug = articles.some((a) => a.slug === d.slug) ? d.slug + "-" + Date.now().toString(36).slice(-4) : d.slug;
+      go("articles:edit", Object.assign({}, d, { slug }));
+    };
+  };
+  draw();
+};
+
 views["articles:edit"] = async (el, id) => {
   const [articles, cats, shops] = await Promise.all([loadArticles(), loadCategories(), loadShops()]);
-  const src = articles.find((a) => a.id === id);
-  const a = src ? JSON.parse(JSON.stringify(src)) : {
+  const pre = id && typeof id === "object" ? id : null;   // 記事ネタから作るときの下書き
+  const src = pre ? null : articles.find((a) => a.id === id);
+  const a = src ? JSON.parse(JSON.stringify(src)) : Object.assign({
     id: uuid(), title: "", slug: "", content: "", excerpt: "", thumbnail: null, thumbnail_alt: "", thumbnail_is_ai: false,
     status: "draft", published_at: null, updated_at: nowIso(), created_at: nowIso(), seo_title: "", seo_description: "", focus_keyword: "",
     is_featured: false, is_sponsored: false, category_slugs: [], tags: [], shop_slugs: [],
-  };
+  }, pre || {});
   const backupKey = "kb-article-backup-" + a.id;
   const liveArticles = articles.filter((x) => x.id !== a.id && (x.status === "published" || x.status === "scheduled"));
 
