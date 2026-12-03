@@ -28,6 +28,9 @@
       if (/line/.test(f)) return "LINE";
       if (/kawabata/.test(f)) return "かわばた日和";
       if (/ekiten/.test(f)) return "エキテン";
+      if (/tabelog/.test(f)) return "食べログ";
+      if (/gnavi|gurunavi/.test(f)) return "ぐるなび";
+      if (/hotpepper/.test(f)) return "ホットペッパー";
       return f.slice(0, 20);
     }
     var r = document.referrer, h;
@@ -42,6 +45,8 @@
     if (/line\.me/.test(h)) return "LINE";
     if (/ekiten/.test(h)) return "エキテン";
     if (/tabelog/.test(h)) return "食べログ";
+    if (/gnavi|gurunavi/.test(h)) return "ぐるなび";
+    if (/hotpepper/.test(h)) return "ホットペッパー";
     return h.slice(0, 40);
   }
   function send(o) {
