@@ -135,6 +135,8 @@
     <div class="cal-head"><button type="button" id="calPrev" aria-label="前の月">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="次の月">›</button></div>
     <div class="cal" id="cal"></div>
     <p class="legend"><span><i class="c"></i>臨時休業</span><span><i class="h"></i>時間を変更</span><span><i class="o"></i>定休日</span></p>
+    <button type="button" class="btn ghost" id="syncMain" style="width:100%;margin:10px 0 4px">📥 メインのカレンダーから取りこむ</button>
+    <p class="hint" style="margin-top:0">メインのホームページの管理画面で入れた「休業日・短縮営業・時間変更・貸切」を、ここにまとめて写します。写したあと「この内容で保存する」を押してください。</p>
     <ul class="exlist" id="exlist"></ul>
     <p class="hint">臨時休業や、その日だけ時間を変えたい日をタップして設定します。最後に下の「この内容で保存する」を押すと、ページに反映されます。</p>
   </section>
@@ -606,6 +608,71 @@ document.querySelector('main').addEventListener('input', markDirty);
 document.querySelector('main').addEventListener('change', markDirty);
 function markDirty(){ setState('変更があります(まだ保存していません)', 'dirty'); }
 
+
+/* ===== メインのカレンダーから取りこむ（営業日を1か所で管理するため） ===== */
+var MAIN_DATA = 'https://sereness25-cyber.github.io/Cafe-Bar-Sereness/data.json';
+function parseRange(t){
+  var re = /(\d{1,2}):(\d{2})\s*[〜~～\-－]\s*(\d{1,2}):(\d{2})/g, m = null, x;
+  while ((x = re.exec(String(t || '').replace(/：/g, ':')))) m = x;   // いちばん最後の時間（「昼：休み 夜：20:00〜25:00」なら夜）
+  if (!m) return null;
+  var oh = +m[1], om = +m[2], ch = +m[3], cm = +m[4];
+  if (ch * 60 + cm <= oh * 60 + om) ch += 24;
+  return { open: two(oh) + ':' + two(om), close: two(ch) + ':' + two(cm) };
+}
+function sameTime(a, b){ return a && b && a.open.replace(/^0/, '') === b.open.replace(/^0/, '') && a.close.replace(/^0/, '') === b.close.replace(/^0/, ''); }
+function syncFromMain(){
+  var btn = $('syncMain');
+  btn.disabled = true; btn.textContent = '読み込み中…';
+  fetch(MAIN_DATA + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){
+    var tk = todayKey(), byDate = {};
+    (j.calendar || []).forEach(function(c){
+      if (!c || !c.date || c.date < tk) return;
+      (byDate[c.date] = byDate[c.date] || []).push(c);
+    });
+    var want = {};   // date -> exception or null(いつも通り)
+    Object.keys(byDate).forEach(function(k){
+      var list = byDate[k], dt = new Date(k + 'T00:00:00'), usual = weeklyNow(dt.getDay());
+      var off = list.filter(function(c){ return /休/.test(c.type); })[0];
+      if (off) {
+        if (!usual && /^定休日?$/.test((off.note || '').trim())) { want[k] = null; return; }
+        var n = (off.note || '').trim();
+        want[k] = { date: k, closed: true, note: (n === '定休日' || n === '臨時休業') ? '' : n };
+        return;
+      }
+      var res = null, notes = [];
+      list.forEach(function(c){
+        if (/イベント/.test(c.type)) return;
+        var r = parseRange(c.note);
+        if (/貸切/.test(c.type)) { notes.push('貸切' + (r ? ' ' + timeLabelStr(r.open) + '〜' + timeLabelStr(r.close) : '')); return; }
+        if (r) { res = r; if (/短縮/.test(c.type)) notes.push('短縮営業'); }
+      });
+      if (res && !sameTime(res, usual)) want[k] = { date: k, closed: false, open: res.open, close: res.close, note: notes.join('・') };
+      else if (notes.length && usual) want[k] = { date: k, closed: false, open: usual.open, close: usual.close, note: notes.join('・') };
+      else if (res && !usual) want[k] = { date: k, closed: false, open: res.open, close: res.close, note: '' };
+      else want[k] = null;
+    });
+    var label = function(x){ return x ? (x.closed ? '臨時休業' : timeLabelStr(x.open) + '〜' + timeLabelStr(x.close)) + (x.note ? '（' + x.note + '）' : '') : 'いつも通り'; };
+    var day = function(k){ var d = new Date(k + 'T00:00:00'); return (d.getMonth() + 1) + '/' + d.getDate() + '(' + NAMES[d.getDay()] + ')'; };
+    var changes = [];
+    Object.keys(want).sort().forEach(function(k){
+      var cur = excFor(k), w = want[k];
+      var same = (!cur && !w) || (cur && w && !!cur.closed === !!w.closed && (cur.closed || (cur.open === w.open && cur.close === w.close)) && (cur.note || '') === (w.note || ''));
+      if (!same) changes.push({ k: k, from: cur, to: w });
+    });
+    if (!changes.length) { toast(true, '取りこみ', 'メインのカレンダーと同じです。変更はありません。'); return; }
+    var msg = 'メインのカレンダーから、次の ' + changes.length + ' 件を写します。\n\n' + changes.map(function(c){ return day(c.k) + '：' + label(c.from) + ' → ' + label(c.to); }).join('\n') + '\n\nよろしいですか？';
+    if (!confirm(msg)) return;
+    changes.forEach(function(c){
+      exc = exc.filter(function(x){ return x.date !== c.k; });
+      if (c.to) exc.push(c.to);
+    });
+    refreshCal(); markDirty();
+    toast(true, changes.length + '件を写しました', '「この内容で保存する」を押すと、ページに反映されます。');
+  }).catch(function(){
+    toast(false, '読み込めませんでした', '電波の状態を確認して、もう一度お試しください。');
+  }).then(function(){ btn.disabled = false; btn.textContent = '📥 メインのカレンダーから取りこむ'; });
+}
+$('syncMain').addEventListener('click', syncFromMain);
 $('save').addEventListener('click', save);
 
 fill(DEFAULT);
