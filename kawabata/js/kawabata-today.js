@@ -49,9 +49,42 @@
       .sort(function (a, b) { return a.st.rank - b.st.rank || rnd(a.shop.slug) - rnd(b.shop.slug); });
   }
 
+
+  /* セレネスの営業日は、メインのホームページのカレンダーを優先する（入力を1か所で済ませるため） */
+  var MAIN_JS = "https://sereness25-cyber.github.io/Cafe-Bar-Sereness/main-calendar.js?v=1";
+  function withMainCal(cb) {
+    if (window.SereMainCal) return cb();
+    var sc = document.createElement("script"); sc.src = MAIN_JS; sc.onload = cb; document.head.appendChild(sc);
+  }
+  function hhmm(t) { var a = String(t).split(":"), h = +a[0] % 24; return (h < 10 ? "0" : "") + h + ":" + a[1]; }
+  function overlayMain(shops, onUpdate) {
+    var s = null;
+    shops.forEach(function (x) { if (x.slug === FEATURED) s = x; });
+    if (!s || !s.hours) return;
+    withMainCal(function () {
+      window.SereMainCal.load().then(function (cal) {
+        var usual = function (wd) {
+          var d = s.hours[wd] || s.hours[String(wd)];
+          if (!d || d.closed || !d.ranges || !d.ranges.length) return null;
+          var r = d.ranges[0], o = r.open, c = r.close;
+          if (+c.split(":")[0] * 60 + +c.split(":")[1] <= +o.split(":")[0] * 60 + +o.split(":")[1]) c = (+c.split(":")[0] + 24) + ":" + c.split(":")[1];
+          return { open: o, close: c };
+        };
+        var ex = window.SereMainCal.exceptions(cal, usual);
+        var list = (s.specials || []).filter(function (x) { return !(x.date in ex); });
+        Object.keys(ex).forEach(function (k) {
+          var e = ex[k]; if (!e) return;
+          list.push(e.closed ? { date: k, closed: true, note: e.note || "臨時休業" } : { date: k, closed: false, ranges: [{ open: hhmm(e.open), close: hhmm(e.close) }], note: e.note || "" });
+        });
+        s.specials = list;
+        onUpdate();
+      });
+    });
+  }
   /* 最新の営業時間を取り直す（失敗したらページに入っているデータのまま） */
   function refresher(api, shops, onUpdate) {
     var last = 0;
+    overlayMain(shops, onUpdate);   // 取り直しに失敗しても、メインのカレンダーは重ねる
     function pull() {
       if (!api || document.hidden || Date.now() - last < REFRESH_MS - 1000) return;
       last = Date.now();
@@ -62,6 +95,7 @@
           var by = {};
           j.shops.forEach(function (x) { if (x && x.slug) by[x.slug] = x; });
           shops.forEach(function (s) { var x = by[s.slug]; if (x) { s.hours = x.hours; s.specials = x.specials || []; } });
+          overlayMain(shops, onUpdate);
           onUpdate();
         })
         .catch(function () {});
