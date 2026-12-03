@@ -764,7 +764,7 @@
   .gl-tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 12px;background:linear-gradient(to top,rgba(8,12,18,.9),rgba(8,12,18,0));color:#fff;font-family:var(--serif);font-size:clamp(12px,3.5vw,18px);line-height:1.4}
   .gl-tile figcaption i{display:block;width:30px;height:2px;margin-top:6px;background:#D9A94B}
   @media (min-width:720px){.gl .wrap{max-width:860px}}
-  /* 営業カレンダー */
+  /* 営業日 */
   .lc{scroll-margin-top:16px;margin:0 0 28px;padding:18px 12px 14px;border-radius:24px;background:#FFFBF6;border:1px solid rgba(214,174,106,.7);box-shadow:0 6px 18px rgba(150,100,60,.1)}
   .lc-head{display:flex;align-items:center;justify-content:space-between;margin:0 4px 12px}
   .lc-head b{font-family:var(--serif);font-weight:700;font-size:clamp(18px,5vw,24px);color:#14213A}
@@ -1583,11 +1583,11 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     <div class="week" id="week" aria-label="今週の営業時間(すべて19時から)" hidden></div>
     <p class="in-tonight" hidden><i class="spk" aria-hidden="true"></i><span><b>今夜の営業: <em id="tonight">19:00〜</em></b><small>(曜日の表示は、すべて19時開店からの閉店時刻です)</small></span></p>
 
-    <a class="in-calink" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/#calendar">📅 営業カレンダーを見る →</a>
-    <div class="lc" id="lpCal" aria-label="営業カレンダー" hidden>
+    <a class="in-calink" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/#calendar">📅 営業日を見る →</a>
+    <div class="lc" id="lpCal" aria-label="営業日" hidden>
       <div class="lc-head">
         <button type="button" class="lc-nav" id="lcPrev" aria-label="前の月">‹</button>
-        <b id="lcTitle">営業カレンダー</b>
+        <b id="lcTitle">営業日</b>
         <button type="button" class="lc-nav" id="lcNext" aria-label="次の月">›</button>
       </div>
       <div class="lc-grid" id="lcGrid"></div>
@@ -1872,7 +1872,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
 })();
 </script>
 <script>
-/* 営業カレンダー(管理ページの内容がそのまま反映されます) */
+/* 営業日(管理ページの内容がそのまま反映されます) */
 (function(){
   var S = window.SERE, grid = document.getElementById('lcGrid');
   if (!S || !grid) return;
