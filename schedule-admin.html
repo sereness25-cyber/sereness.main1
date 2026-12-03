@@ -9,7 +9,7 @@
   :root{--navy:#14213A;--orange:#C8703E;--gold:#D9B27A;--bg:#F7F3EC;--line:#E2D5BE}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--navy);font-family:"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.7;font-size:16px}
-  header{background:var(--navy);color:#fff;padding:18px 16px}
+  header{background:#3E2A20;color:#fff;padding:18px 16px}
   header h1{margin:0;font-size:19px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
   header p{margin:2px 0 0;font-size:12px;color:#C9D1D4}
   main{max-width:640px;margin:0 auto;padding:16px 14px 90px}
@@ -114,6 +114,16 @@
   .ask-card .err{color:#C4304F;font-size:13px;min-height:1.4em;margin:6px 0 0}
   .ask-card .row{display:flex;gap:8px;margin-top:12px}
   .ask-card .row .btn{flex:1}
+
+  /* タブ */
+  .tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;max-width:640px;margin:0 auto;padding:10px 14px;background:#F7F4EF;border-bottom:1px solid var(--line)}
+  .tabs button{flex:1;min-width:0;padding:10px 4px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:13px;font-weight:700;color:#3E2A20;cursor:pointer;white-space:nowrap}
+  .tabs button.on{background:#3E2A20;color:#FFF7EE;border-color:#3E2A20}
+  .tabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#C8506A;margin-left:4px;vertical-align:middle}
+  main section[data-t].off{display:none}
+  .after-save{display:none;margin-top:6px;text-align:center}
+  .after-save a{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid #3E2A20;color:#3E2A20;text-decoration:none;font-size:13px;font-weight:700}
+  .bar.saved .after-save{display:block}
 </style>
 </head>
 <body>
@@ -122,15 +132,20 @@
   <p>Café &amp; Bar Sereness ・ ここで変更すると、ページに反映されます</p>
 </header>
 
+<nav class="tabs" id="tabs" aria-label="管理メニュー">
+  <button type="button" data-t="hours" class="on">🕖 営業日</button>
+  <button type="button" data-t="notice">📢 お知らせ</button>
+  <button type="button" data-t="photo">🖼 写真</button>
+</nav>
 <main>
   <p class="warn" id="oldServer" hidden><b>Apps Script が古いバージョンのままです。</b><br>このままだと、人気メニューと店内ギャラリーの変更は保存されません。Apps Script の Code.gs を新しいものに置き換えて、「デプロイを管理」→ 編集 →「新バージョン」でデプロイしてください。</p>
-  <section>
+  <section data-t="hours">
     <h2>曜日ごとの営業時間</h2>
     <div id="weekly"></div>
     <p class="hint">閉店が「翌1:00」なら、閉店の時間に「翌1:00」を選びます。</p>
   </section>
 
-  <section>
+  <section data-t="hours">
     <h2>カレンダー <small>(日にちをタップして変更)</small></h2>
     <div class="cal-head"><button type="button" id="calPrev" aria-label="前の月">‹</button><b id="calTitle"></b><button type="button" id="calNext" aria-label="次の月">›</button></div>
     <div class="cal" id="cal"></div>
@@ -141,7 +156,7 @@
     <p class="hint">臨時休業や、その日だけ時間を変えたい日をタップして設定します。最後に下の「この内容で保存する」を押すと、ページに反映されます。</p>
   </section>
 
-  <section>
+  <section data-t="notice">
     <h2>お知らせ</h2>
     <label for="notice">ページの一番上に出す文章 <small>(空なら表示しません)</small></label>
     <textarea id="notice" placeholder="例:11月は毎週水曜日もお休みをいただきます"></textarea>
@@ -149,14 +164,15 @@
     <input type="text" id="hoursNote" placeholder="例:※祝前日も3:00まで営業します">
   </section>
 
-  <section>
+  <section data-t="none" hidden>
     <h2>人気メニュー <small>(ランキング)</small></h2>
     <div id="rankEdit"></div>
     <p class="hint">写真を変えないときは、今の写真のまま表示されます。説明は改行した位置で、ページでも改行されます。</p>
   </section>
 
-  <section>
+  <section data-t="photo">
     <h2>店内ギャラリー</h2>
+    <p class="hint" style="margin-top:0">サブページの「店内ギャラリー」の写真と説明を変えられます。</p>
     <div id="galHero"></div>
     <div class="tiles2" id="galTiles"></div>
   </section>
@@ -165,6 +181,7 @@
 <div class="bar">
   <p id="state" role="status">読み込み中…</p>
   <button class="btn" id="save" type="button">この内容で保存する</button>
+  <div class="after-save"><a href="https://sereness25-cyber.github.io/sereness.main1/?r=1" target="_blank" rel="noopener">サブページで確かめる ↗</a></div>
 </div>
 
 <div class="toast" id="toast" aria-hidden="true">
@@ -348,7 +365,7 @@ $('dayForm').addEventListener('submit', function(e){
   if (t === 'closed') exc.push({date: k, closed: true, note: note});
   if (t === 'hours') exc.push({date: k, open: $('dayOpen').value, close: $('dayClose').value, note: note});
   $('daySheet').hidden = true;
-  refreshCal(); markDirty();
+  refreshCal(); markDirty(); unsaved = true; if (window.__dotHours) __dotHours();
 });
 $('dayCancel').addEventListener('click', function(){ $('daySheet').hidden = true; });
 $('cal').addEventListener('click', function(e){ var b = e.target.closest('button[data-k]'); if (b && !b.disabled) openDay(b.getAttribute('data-k')); });
@@ -577,7 +594,7 @@ function save(){
       failed('営業時間は保存できましたが、人気メニュー・ギャラリーは保存されていません。Apps Script を新しいバージョンでデプロイしてください。');
       return;
     }
-    if (j && j.ok) { checkServer(j.schedule); fill(j.schedule); showSaved(j.schedule); return; }
+    if (j && j.ok) { checkServer(j.schedule); fill(j.schedule); showSaved(j.schedule); unsaved = false; if (window.__clearDots) __clearDots(); document.querySelector('.bar').classList.add('saved'); return; }
     var e = (j && j.error) || '不明なエラー';
     if (wrongPass(e)) { store('sere_pass', null); askPass('合言葉が違います。もう一度入れてください。', save); setState('保存できませんでした', 'err'); return; }
     failed(e);
@@ -666,12 +683,41 @@ function syncFromMain(){
       exc = exc.filter(function(x){ return x.date !== c.k; });
       if (c.to) exc.push(c.to);
     });
-    refreshCal(); markDirty();
+    refreshCal(); markDirty(); unsaved = true; if (window.__dotHours) __dotHours();
     toast(true, changes.length + '件を写しました', '「この内容で保存する」を押すと、ページに反映されます。');
   }).catch(function(){
     toast(false, '読み込めませんでした', '電波の状態を確認して、もう一度お試しください。');
   }).then(function(){ btn.disabled = false; btn.textContent = '📥 メインのカレンダーから取りこむ'; });
 }
+
+/* ===== タブの切りかえ（最後に開いたタブを覚えておく） ===== */
+(function(){
+  var tabs = document.querySelectorAll('#tabs button');
+  function show(t){
+    Array.prototype.forEach.call(tabs, function(b){ b.classList.toggle('on', b.dataset.t === t); });
+    Array.prototype.forEach.call(document.querySelectorAll('main section[data-t]'), function(sec){ sec.classList.toggle('off', sec.dataset.t !== t); });
+    store('sere_admin_tab', t);
+    window.scrollTo(0, 0);
+  }
+  Array.prototype.forEach.call(tabs, function(b){ b.addEventListener('click', function(){ show(b.dataset.t); }); });
+  show(store('sere_admin_tab') || 'hours');
+  // どのタブに、まだ保存していない変更があるか（赤い点）
+  function dot(sec){
+    var t = sec && sec.closest('section[data-t]'); if (!t) return;
+    var b = document.querySelector('#tabs button[data-t="' + t.dataset.t + '"]');
+    if (b && !b.querySelector('.dot')) b.insertAdjacentHTML('beforeend', '<span class="dot" aria-label="未保存"></span>');
+  }
+  document.querySelector('main').addEventListener('input', function(e){ dot(e.target); });
+  document.querySelector('main').addEventListener('change', function(e){ dot(e.target); });
+  window.__clearDots = function(){ Array.prototype.forEach.call(document.querySelectorAll('#tabs .dot'), function(d){ d.remove(); }); };
+  window.__dotHours = function(){ dot(document.getElementById('cal')); };
+})();
+
+/* ===== 保存し忘れの防止：保存していない変更があるとき、ページを離れる前に確認 ===== */
+var unsaved = false;
+document.querySelector('main').addEventListener('input', function(){ unsaved = true; });
+document.querySelector('main').addEventListener('change', function(){ unsaved = true; });
+window.addEventListener('beforeunload', function(e){ if (unsaved) { e.preventDefault(); e.returnValue = ''; } });
 $('syncMain').addEventListener('click', syncFromMain);
 $('save').addEventListener('click', save);
 
