@@ -153,6 +153,7 @@ table.list tr:hover td { background: #fbf9f6; }
     <button role="tab" data-view="home">ダッシュボード</button>
     <button role="tab" data-view="articles">記事</button>
     <button role="tab" data-view="ideas">記事ネタ</button>
+    <button role="tab" data-view="sanpo">川反さんぽ</button>
     <button role="tab" data-view="shops">お店</button>
     <button role="tab" data-view="events">イベント</button>
     <button role="tab" data-view="contacts">お問い合わせ</button>
@@ -594,6 +595,105 @@ views.ideas = async (el) => {
     };
   };
   draw();
+};
+
+/* ============================================================
+   連載「川反さんぽ」（回の一覧・次の回を書く・テーマ候補）
+   ============================================================ */
+const SANPO_THEMES = [
+  { m: 12, t: "雪の積もった川反通り", hint: "雪の夜の灯り、足あと、雪をかぶった看板" },
+  { m: 12, t: "年の瀬の川反", hint: "しめ飾り、忘年会帰りの人、年末の営業のはり紙" },
+  { m: 1, t: "新年の川反をあるく", hint: "正月飾り、初営業のお店、冬の朝の旭川" },
+  { m: 2, t: "冬の旭川沿い", hint: "川面に映る灯り、雪の土手、冷たい空気" },
+  { m: 3, t: "雪どけの路地", hint: "春の気配、雪の下から出てきた道、歓送迎会の夜" },
+  { m: 4, t: "夜桜と旭川", hint: "川沿いの桜、千秋公園からの道のり" },
+  { m: 5, t: "初夏の夕暮れ", hint: "明るい時間の川反、開店前の準備" },
+  { m: 7, t: "竿燈まつりを待つ川反", hint: "提灯、準備の様子、夏の夜風" },
+  { m: 8, t: "竿燈の夜のあと", hint: "まつり帰りのにぎわい、夜遅くの灯り" },
+  { m: 10, t: "秋の夜長の川反", hint: "早くなる日暮れ、あたたかい灯り" },
+  { m: 0, t: "川反通りの看板めぐり", hint: "昔ながらの看板、ネオン、手書きの文字" },
+  { m: 0, t: "横町通りの路地", hint: "五丁目橋を渡った先、細い路地、ビルの入口" },
+  { m: 0, t: "赤れんが館通り", hint: "酒蔵のアーチ看板、れんがの建物" },
+  { m: 0, t: "昼の川反、夜の川反", hint: "同じ場所を昼と夜に撮って比べる" },
+  { m: 0, t: "川反の橋をわたる", hint: "旭川にかかる橋、橋から見える景色" },
+  { m: 0, t: "開店前の川反", hint: "夕方の準備、のれんを出す時間" },
+];
+const sanpoDraft = (n, theme) => {
+  const t = theme ? theme.t : "（場所・テーマ）";
+  const hint = theme ? theme.hint : "（見つけたもの）";
+  const tags = [["連載", "rensai"], ["川反さんぽ", "sanpo"]].map(([name, slug]) => ({ id: "tag-" + slug, slug, name }));
+  return {
+    title: `川反さんぽ 第${n}回 ― ${t}`,
+    slug: `kawabata-sanpo-${n}`,
+    excerpt: `川反の通りを歩いて、目にとまったものを紹介する連載「川反さんぽ」。第${n}回は「${t}」です。`,
+    focus_keyword: "川反 散歩",
+    seo_title: `川反さんぽ 第${n}回 ${t}`,
+    seo_description: `秋田・川反の通りを歩いて見つけた風景を、写真と短い文章で紹介する連載「川反さんぽ」。第${n}回は「${t}」。`,
+    category_slugs: ["enjoy"], tags, status: "draft",
+    content: `<p>川反の通りを歩いて、目にとまったものを紹介する連載「川反さんぽ」。第${n}回は「${esc(t)}」です。</p>
+<p class="hint">歩いた日：（月日・曜日）　時間：（夕方／夜）　天気：（晴れ／雪）</p>
+<h2>きょうの道のり</h2>
+<p>（どこから歩きはじめて、どこを通ったか）</p>
+<h2>見つけたもの ①</h2>
+<p>（写真）</p>
+<p>（ひとこと。例：${esc(hint)}）</p>
+<h2>見つけたもの ②</h2>
+<p>（写真）</p>
+<p>（ひとこと）</p>
+<h2>見つけたもの ③</h2>
+<p>（写真）</p>
+<p>（ひとこと）</p>
+<h2>さんぽのおわりに</h2>
+<p>（歩いてみて感じたこと。次に歩いてみたい場所）</p>
+<p>歩き疲れたら、<a href="/shops/today">本日営業のお店</a>で一休みするのもおすすめです。</p>
+<p>連載のほかの回は「<a href="/tag/sanpo">川反さんぽ</a>」からどうぞ。</p>`,
+  };
+};
+views.sanpo = async (el) => {
+  const articles = await loadArticles();
+  const isSanpo = (a) => (a.tags || []).some((t) => t.slug === "sanpo");
+  const when = (a) => a.published_at || a.updated_at || "";
+  const eps = articles.filter(isSanpo).sort((a, b) => when(a).localeCompare(when(b)));
+  const numOf = (a) => { const m = (a.title || "").match(/第(\d+)回/); return m ? +m[1] : null; };
+  const nextN = Math.max(0, ...eps.map((a) => numOf(a) || 0)) + 1;
+  const pub = eps.filter((a) => effStatus(a) === "published");
+  const last = pub[pub.length - 1];
+  const days = last ? Math.floor((Date.now() - new Date(last.published_at)) / 864e5) : null;
+  const now = new Date().getMonth() + 1, next = now % 12 + 1;
+  const order = (x) => (x.m === now ? 0 : x.m === next ? 1 : x.m === 0 ? 2 : 3);
+  const themes = SANPO_THEMES.slice().sort((a, b) => order(a) - order(b));
+  const usedT = (t) => eps.some((a) => (a.title || "").includes(t));
+  const fmt = (iso) => (iso ? new Date(iso).toLocaleDateString("ja-JP", { month: "numeric", day: "numeric" }) : "—");
+  el.innerHTML = `
+    ${notices()}
+    <div class="row between"><div><h1>連載「川反さんぽ」</h1>
+      <p class="lead">通りを歩いて見つけたものを、写真と短い文で紹介する連載です。<b>月1回</b>くらいのペースがおすすめです。<br>
+      ${last ? `いちばん新しい回の公開から <b>${days}日</b>。` : "まだ公開した回はありません。"}次は <b>第${nextN}回</b> です。</p></div>
+      <button class="btn primary" type="button" id="sp-new">第${nextN}回を書く</button></div>
+    <style>.sp-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}@media (max-width:820px){.sp-grid{grid-template-columns:1fr}}
+      .sp-th{display:block;width:100%;text-align:left;white-space:normal;line-height:1.5;border-radius:12px;padding:8px 12px}</style>
+    <div class="sp-grid">
+      <section class="panel stack">
+        <h2 style="margin:0">これまでの回（${eps.length}）</h2>
+        ${eps.length ? `<div class="table-wrap"><table class="list"><thead><tr><th>回</th><th>タイトル</th><th>状態</th><th>公開日</th></tr></thead><tbody>
+          ${eps.slice().reverse().map((a) => `<tr><td>${numOf(a) != null ? "第" + numOf(a) + "回" : "—"}</td><td><button class="linkbtn" data-edit="${esc(a.id)}">${esc(a.title || "（無題）")}</button></td><td>${pill(a)}</td><td>${fmt(a.published_at)}</td></tr>`).join("")}
+        </tbody></table></div>` : '<p class="sub">まだありません。</p>'}
+        <p class="hint">記事の編集画面で「連載『川反さんぽ』の回にする」にチェックが入っている記事が、ここに並びます。下書きのまま置いておけば、次に書く回の準備として使えます。</p>
+      </section>
+      <section class="panel stack">
+        <h2 style="margin:0">テーマの候補</h2>
+        <p class="sub" style="margin:0">押すと、そのテーマで第${nextN}回の下書きが開きます。今月・来月のテーマが上に並びます。</p>
+        ${themes.map((x, i) => `<button type="button" class="btn sp-th" data-th="${SANPO_THEMES.indexOf(x)}"><span style="display:block;font-size:11px;opacity:.75">${x.m === now ? "今月" : x.m === next ? "来月" : x.m ? x.m + "月" : "いつでも"}${usedT(x.t) ? "・✓ 書いた" : ""}</span>${esc(x.t)}<span style="display:block;font-size:12px;opacity:.75">${esc(x.hint)}</span></button>`).join("")}
+      </section>
+    </div>`;
+  const open = (theme) => {
+    const d = sanpoDraft(nextN, theme);
+    if (articles.some((a) => a.slug === d.slug)) d.slug += "-" + Date.now().toString(36).slice(-4);
+    go("articles:edit", d);
+  };
+  el.querySelector("#sp-new").onclick = () => open(null);
+  el.querySelectorAll("[data-th]").forEach((b) => (b.onclick = () => open(SANPO_THEMES[+b.dataset.th])));
+  el.querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => go("articles:edit", b.dataset.edit)));
 };
 
 views["articles:edit"] = async (el, id) => {
