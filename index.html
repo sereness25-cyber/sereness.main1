@@ -954,6 +954,9 @@ window.SERE_SCHEDULE = {
   notice: '',                                   // ページ上部に出すお知らせ
   hoursNote: '※祝前日も3:00まで営業します'      // 営業時間の下に出す一文
 };
+</script>
+<script src="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/main-calendar.js?v=1"></script>
+<script>
 /* 管理ページとつなぐURL(Google Apps ScriptのウェブアプリURL) */
 window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_PnGPtxaWktpb4mGLaULf9qzeyGix7q_voD_mq0vqL2iq-URQym/exec';
 
@@ -1110,10 +1113,14 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     }
   }
 
+  var MAIN_EX = null;   // メインのカレンダーから作った、その日だけの変更（メインが優先）
+  function mergedEx(list){ return (MAIN_EX && window.SereMainCal) ? SereMainCal.merge(list, MAIN_EX) : (list || []); }
+  var SUB_EX = [];
   function apply(j){
     if (!j || !j.weekly) return;
     C.weekly = j.weekly;
-    C.exceptions = j.exceptions || [];
+    SUB_EX = j.exceptions || [];
+    C.exceptions = mergedEx(SUB_EX);
     C.notice = j.notice || '';
     if (typeof j.hoursNote === 'string') C.hoursNote = j.hoursNote;
     if (j.content) C.content = j.content;
@@ -1142,7 +1149,17 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
       .catch(function(){});
   }
 
-  function start(){ render(); loadRemote(); setInterval(render, 60000); }
+  // メインのカレンダー（管理画面で入れた休業日・時間変更）を読みこんで、重ねる
+  function loadMain(){
+    if (!window.SereMainCal) return;
+    SereMainCal.load().then(function(cal){
+      MAIN_EX = SereMainCal.exceptions(cal, function(wd){ return C.weekly[wd] || C.weekly[String(wd)] || null; });
+      C.exceptions = mergedEx(SUB_EX.length ? SUB_EX : C.exceptions);
+      render();
+      subs.forEach(function(f){ try { f(); } catch (e) {} });
+    });
+  }
+  function start(){ SUB_EX = C.exceptions || []; render(); loadRemote(); loadMain(); setInterval(render, 60000); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
