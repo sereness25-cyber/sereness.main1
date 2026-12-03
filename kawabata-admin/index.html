@@ -905,11 +905,6 @@ views["shops:edit"] = async (el, id) => {
           <button class="btn" type="button" id="s-draft">${src && s.is_published ? "非公開にして下書きへ" : "下書き保存"}</button>
           <p class="sub">下書きは公開ページに出ません。あとで「公開する」を押すと載ります。</p>
         </div>
-        <div class="panel stack"><h2 style="margin:0">初心者歓迎マーク</h2>
-          <p class="hint" style="margin:0">次の4点をすべて、お店に確認できた場合だけ付けてください。</p>
-          ${["料金が明確", "初来店客を歓迎", "料金説明に対応", "不明瞭な追加料金がない"].map((x, i) => `<label class="check"><input type="checkbox" class="bw" ${s.beginner_welcome ? "checked" : ""}><span>${x}</span></label>`).join("")}
-          <label class="check" style="border-top:1px solid var(--line);padding-top:8px"><input type="checkbox" id="s-bw" ${s.beginner_welcome ? "checked" : ""}><b>初心者歓迎マークを表示</b></label>
-        </div>
         <div class="panel stack"><h2 style="margin:0">お店用の管理ページ</h2>
           <p class="hint" style="margin:0">お店の人が、自分のお店の営業時間・臨時休業だけを変えられるページです。合言葉を発行して、URLと一緒にお店に伝えてください。</p>
           ${!src ? '<p class="hint" style="margin:0">お店を保存すると発行できます。</p>'
@@ -1039,7 +1034,6 @@ views["shops:edit"] = async (el, id) => {
     const verified = v("s-verified") || null;
     if (pub && !verified) return err("公開するには情報の確認日を入力してください。");
     if ((s.image || s.gallery.length) && !$("#s-perm").checked) return err("写真を載せるときは、「お店から写真を使う許可を得た」にチェックを入れてください。");
-    if ($("#s-bw").checked && !$$(".bw", el).every((x) => x.checked)) return err("初心者歓迎マークは、4項目をすべて確認してから付けてください。");
     const slug = slugify(v("s-slug") || name);
     if (shops.some((x) => x.id !== s.id && x.slug === slug)) return err(`URLスラッグ「${slug}」は別のお店で使われています。`);
     const phone = v("s-phone").replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/[ー－―]/g, "-");
@@ -1064,7 +1058,7 @@ views["shops:edit"] = async (el, id) => {
       ...s, name, slug, category: $("#s-cat").value, description: v("s-desc"), address: v("s-address"),
       phone, business_hours: v("s-hours"), closed_days: v("s-closed"), price_range: v("s-price"), budget_level: v("s-budget") ? Number(v("s-budget")) : null,
       payment_methods: v("s-pay"), seats: v("s-seats"), solo_ok: fromTri($("#s-solo").value), non_alcohol: fromTri($("#s-nonalc").value),
-      beginner_welcome: $("#s-bw").checked, website: v("s-web") || null, google_maps_url: v("s-gmap") || null,
+      beginner_welcome: false, website: v("s-web") || null, google_maps_url: v("s-gmap") || null,
       sns: { instagram: v("s-ig"), x: v("s-x"), facebook: v("s-fb"), youtube: (s.sns || {}).youtube || "" },
       image_alt: v("s-img-alt"), photo_permission: $("#s-perm").checked, verified_at: verified, is_published: pub,
       sources, shop_confirmed: $("#s-confirmed").checked, updated_at: nowIso(),

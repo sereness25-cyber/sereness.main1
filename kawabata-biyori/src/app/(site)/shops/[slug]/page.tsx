@@ -5,7 +5,7 @@ import { getArticlesForShop, getShopBySlug } from "@/lib/data";
 import { BUDGET_LABELS, shopCategoryLabel } from "@/lib/constants";
 import { shopLd } from "@/lib/jsonld";
 import { Thumb } from "@/components/site/Thumb";
-import { BeginnerMark, CategoryBadge, SampleBadge } from "@/components/site/Badges";
+import { CategoryBadge, SampleBadge } from "@/components/site/Badges";
 import { ArticleCard } from "@/components/site/Cards";
 import { Container } from "@/components/site/Section";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -77,7 +77,6 @@ export default async function ShopPage({ params }: Props) {
         <Breadcrumbs items={[{ name: "お店を探す", href: "/shops" }, { name: shop.name, href: `/shops/${shop.slug}` }]} />
         <div className="flex flex-wrap items-center gap-1.5">
           <CategoryBadge name={shopCategoryLabel(shop.category)} />
-          {shop.beginner_welcome && <BeginnerMark size="lg" />}
           {shop.is_sample && <SampleBadge />}
         </div>
         <h1 className="mt-3 text-[1.7rem] text-navy md:text-[2.2rem]">{shop.name}</h1>

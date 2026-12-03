@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getArticlesByCategory, queryShops } from "@/lib/data";
-import { ArticleRow, ShopCard } from "@/components/site/Cards";
+import { getArticlesByCategory } from "@/lib/data";
+import { ArticleRow } from "@/components/site/Cards";
 import { Container, PageHeader } from "@/components/site/Section";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
-import { BeginnerMark } from "@/components/site/Badges";
 import { SHOP_CATEGORIES } from "@/lib/constants";
 
 export const revalidate = 60;
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function GuidePage() {
-  const [articles, shops] = await Promise.all([getArticlesByCategory("beginner", 6), queryShops({ beginner: true })]);
+  const articles = await getArticlesByCategory("beginner", 6);
   const find = (slug: string) => articles.find((a) => a.slug === slug);
 
   const steps = [
@@ -67,10 +66,9 @@ export default async function GuidePage() {
       title: "自分に合ったお店を探そう",
       body: (
         <>
-          <p>はじめてなら、<BeginnerMark />マークのお店がおすすめ。料金が明確で、はじめてのお客さまを歓迎しているお店です。</p>
+          <p>料金を公式サイトやSNSで案内しているお店は、はじめてでも入りやすいです。条件をしぼって探してみましょう。</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link href="/shops?beginner=1" className="bg-navy px-4 py-2 text-sm text-white">初心者歓迎のお店</Link>
-            <Link href="/shops?solo=1" className="rounded-full bg-white px-4 py-2 text-sm text-navy">一人で入りやすいお店</Link>
+            <Link href="/shops?solo=1" className="bg-navy px-4 py-2 text-sm text-white">一人で入りやすいお店</Link>
             <Link href="/shops?nonalc=1" className="rounded-full bg-white px-4 py-2 text-sm text-navy">ノンアル対応のお店</Link>
             {SHOP_CATEGORIES.slice(0, 3).map((c) => (
               <Link key={c.value} href={`/shops?category=${c.value}`} className="rounded-full bg-white px-4 py-2 text-sm text-navy">{c.label}</Link>
@@ -121,12 +119,6 @@ export default async function GuidePage() {
           ))}
         </ol>
 
-        {shops.length > 0 && (
-          <section className="mt-14">
-            <h2 className="mb-5 text-xl text-navy">初心者歓迎のお店</h2>
-            <div className="grid gap-6 sm:grid-cols-2">{shops.slice(0, 4).map((s) => <ShopCard key={s.id} shop={s} />)}</div>
-          </section>
-        )}
       </Container>
     </>
   );

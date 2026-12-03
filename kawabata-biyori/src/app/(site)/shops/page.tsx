@@ -57,7 +57,6 @@ export default async function ShopsPage({ searchParams }: { searchParams: SP }) 
           </label>
           <fieldset className="grid grid-cols-1 gap-2 sm:grid-cols-3 md:col-span-3">
             <legend className="sr-only">こだわり条件</legend>
-            <label className={check}><input type="checkbox" name="beginner" value="1" defaultChecked={sp.beginner === "1"} className="size-5 accent-rose-deep" /> 初心者歓迎</label>
             <label className={check}><input type="checkbox" name="solo" value="1" defaultChecked={sp.solo === "1"} className="size-5 accent-rose-deep" /> 一人利用OK</label>
             <label className={check}><input type="checkbox" name="nonalc" value="1" defaultChecked={sp.nonalc === "1"} className="size-5 accent-rose-deep" /> ノンアル対応</label>
           </fieldset>

@@ -4,7 +4,7 @@ import { BUDGET_LABELS, shopCategoryLabel } from "@/lib/constants";
 import { formatDate, formatEventDate } from "@/lib/format";
 import { Thumb } from "./Thumb";
 import { photoForCategory, type PhotoKey } from "@/lib/photos";
-import { BeginnerMark, DraftBadge, PrBadge, SampleBadge } from "./Badges";
+import { DraftBadge, PrBadge, SampleBadge } from "./Badges";
 
 function Meta({ article }: { article: Article }) {
   const cat = article.categories[0];
@@ -70,7 +70,6 @@ export function ShopCard({ shop }: { shop: Shop }) {
         <div className="flex flex-1 flex-col gap-2">
           <p className="flex flex-wrap items-center gap-2 text-[0.72rem] tracking-wider">
             <span className="font-bold text-rose-deep">{shopCategoryLabel(shop.category)}</span>
-            {shop.beginner_welcome && <BeginnerMark />}
             {shop.is_sample && <SampleBadge />}
             {!shop.is_sample && !shop.shop_confirmed && <span className="text-[0.68rem] text-muted">公開情報をもとに掲載</span>}
           </p>
