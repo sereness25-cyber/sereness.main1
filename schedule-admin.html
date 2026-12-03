@@ -124,6 +124,14 @@
   .after-save{display:none;margin-top:6px;text-align:center}
   .after-save a{display:inline-block;padding:8px 16px;border-radius:999px;border:1px solid #3E2A20;color:#3E2A20;text-decoration:none;font-size:13px;font-weight:700}
   .bar.saved .after-save{display:block}
+
+  .nt-row{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;background:#FFFCF7}
+  .nt-row textarea{width:100%;min-height:56px;box-sizing:border-box}
+  .nt-row .nt-foot{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;font-size:13px}
+  .nt-row .nt-foot input[type=date]{flex:1;min-width:140px}
+  .nt-row .nt-del{border:0;background:none;color:#B9564A;font-weight:700;cursor:pointer;padding:6px}
+  .nt-row.expired{opacity:.55}
+  .nt-row .nt-exp{color:#B9564A;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
@@ -158,8 +166,11 @@
 
   <section data-t="notice">
     <h2>お知らせ</h2>
-    <label for="notice">ページの一番上に出す文章 <small>(空なら表示しません)</small></label>
-    <textarea id="notice" placeholder="例:11月は毎週水曜日もお休みをいただきます"></textarea>
+    <p class="hint" style="margin-top:0">ページのいちばん上に出すお知らせです。いくつでも入れられます。「この日まで表示」を入れると、その日が終わったら自動で消えます。</p>
+    <div id="noticeList"></div>
+    <button type="button" class="btn ghost" id="noticeAdd" style="width:100%;margin-top:8px">＋ お知らせを追加</button>
+    <p class="hint" id="noticeLen"></p>
+    <textarea id="notice" hidden></textarea>
     <label for="hoursNote">営業時間の下に出す一文</label>
     <input type="text" id="hoursNote" placeholder="例:※祝前日も3:00まで営業します">
   </section>
@@ -525,6 +536,7 @@ function fill(sch){
   exc = (state.exceptions || []).slice();
   refreshCal();
   $('notice').value = state.notice || '';
+  if (typeof noticeRender === 'function') noticeRender(noticeParse(state.notice));
   $('hoursNote').value = typeof state.hoursNote === 'string' ? state.hoursNote : '';
   if (sch && sch.content && sch.content.ranking) cont = JSON.parse(JSON.stringify(sch.content));
   renderContent();
@@ -718,6 +730,54 @@ var unsaved = false;
 document.querySelector('main').addEventListener('input', function(){ unsaved = true; });
 document.querySelector('main').addEventListener('change', function(){ unsaved = true; });
 window.addEventListener('beforeunload', function(e){ if (unsaved) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ===== お知らせ（いくつでも・この日まで表示） =====
+   保存のときは1つの文にまとめる（1行1件。期限があるときは「2026-12-20|本文」の形） */
+function noticeParse(str){
+  return String(str || '').split(/\n/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){
+    var m = l.match(/^(\d{4}-\d{2}-\d{2})\|([\s\S]*)$/);
+    return m ? { until: m[1], text: m[2] } : { until: '', text: l };
+  });
+}
+function noticeJoin(list){
+  return list.filter(function(n){ return n.text.trim(); }).map(function(n){ return (n.until ? n.until + '|' : '') + n.text.replace(/\n+/g, ' ').trim(); }).join('\n');
+}
+function noticeRows(){
+  return Array.prototype.map.call(document.querySelectorAll('#noticeList .nt-row'), function(r){
+    return { text: r.querySelector('textarea').value, until: r.querySelector('input[type=date]').value };
+  });
+}
+function noticeSync(){
+  var v = noticeJoin(noticeRows());
+  $('notice').value = v;
+  var n = v.length;
+  $('noticeLen').textContent = '合計 ' + n + ' / 300文字' + (n > 300 ? '（多すぎます。300文字をこえた分は保存されません）' : '');
+  $('noticeLen').style.color = n > 300 ? '#B9564A' : '';
+}
+function noticeRender(list){
+  var tk = todayKey();
+  $('noticeList').innerHTML = list.map(function(n){
+    var exp = n.until && n.until < tk;
+    return '<div class="nt-row' + (exp ? ' expired' : '') + '"><textarea placeholder="例:12/20(日)は臨時休業です">' + esc(n.text) + '</textarea>' +
+      '<div class="nt-foot"><span>この日まで表示</span><input type="date" value="' + esc(n.until) + '"><button type="button" class="nt-del">削除</button>' +
+      (exp ? '<span class="nt-exp">期限切れ（ページには出ていません）</span>' : '') + '</div></div>';
+  }).join('') || '<p class="hint">今はお知らせがありません。</p>';
+  noticeSync();
+}
+$('noticeAdd').addEventListener('click', function(){
+  var list = noticeRows(); list.push({ text: '', until: '' }); noticeRender(list);
+  var t = document.querySelectorAll('#noticeList textarea'); if (t.length) t[t.length - 1].focus();
+  markDirty(); unsaved = true;
+});
+$('noticeList').addEventListener('input', noticeSync);
+$('noticeList').addEventListener('change', noticeSync);
+$('noticeList').addEventListener('click', function(e){
+  if (!e.target.classList.contains('nt-del')) return;
+  var rows = document.querySelectorAll('#noticeList .nt-row'), idx = Array.prototype.indexOf.call(rows, e.target.closest('.nt-row'));
+  var list = noticeRows(); list.splice(idx, 1); noticeRender(list);
+  markDirty(); unsaved = true;
+  var b = document.querySelector('#tabs button[data-t="notice"]'); if (b && !b.querySelector('.dot')) b.insertAdjacentHTML('beforeend', '<span class="dot" aria-label="未保存"></span>');
+});
 $('syncMain').addEventListener('click', syncFromMain);
 $('save').addEventListener('click', save);
 
