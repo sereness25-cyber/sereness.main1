@@ -601,22 +601,43 @@ views.ideas = async (el) => {
    連載「川反さんぽ」（回の一覧・次の回を書く・テーマ候補）
    ============================================================ */
 const SANPO_THEMES = [
-  { m: 12, t: "雪の積もった川反通り", hint: "雪の夜の灯り、足あと、雪をかぶった看板" },
-  { m: 12, t: "年の瀬の川反", hint: "しめ飾り、忘年会帰りの人、年末の営業のはり紙" },
-  { m: 1, t: "新年の川反をあるく", hint: "正月飾り、初営業のお店、冬の朝の旭川" },
-  { m: 2, t: "冬の旭川沿い", hint: "川面に映る灯り、雪の土手、冷たい空気" },
-  { m: 3, t: "雪どけの路地", hint: "春の気配、雪の下から出てきた道、歓送迎会の夜" },
-  { m: 4, t: "夜桜と旭川", hint: "川沿いの桜、千秋公園からの道のり" },
-  { m: 5, t: "初夏の夕暮れ", hint: "明るい時間の川反、開店前の準備" },
-  { m: 7, t: "竿燈まつりを待つ川反", hint: "提灯、準備の様子、夏の夜風" },
-  { m: 8, t: "竿燈の夜のあと", hint: "まつり帰りのにぎわい、夜遅くの灯り" },
-  { m: 10, t: "秋の夜長の川反", hint: "早くなる日暮れ、あたたかい灯り" },
-  { m: 0, t: "川反通りの看板めぐり", hint: "昔ながらの看板、ネオン、手書きの文字" },
-  { m: 0, t: "横町通りの路地", hint: "五丁目橋を渡った先、細い路地、ビルの入口" },
-  { m: 0, t: "赤れんが館通り", hint: "酒蔵のアーチ看板、れんがの建物" },
-  { m: 0, t: "昼の川反、夜の川反", hint: "同じ場所を昼と夜に撮って比べる" },
-  { m: 0, t: "川反の橋をわたる", hint: "旭川にかかる橋、橋から見える景色" },
-  { m: 0, t: "開店前の川反", hint: "夕方の準備、のれんを出す時間" },
+  { g: "季節", m: 1, t: "新年の川反をあるく", hint: "正月飾り、初営業のお店、冬の朝の旭川" },
+  { g: "季節", m: 1, t: "雪の朝の川反", hint: "誰も歩いていない雪道、閉まったシャッター、朝の光" },
+  { g: "季節", m: 2, t: "冬の旭川沿い", hint: "川面に映る灯り、雪の土手、冷たい空気" },
+  { g: "季節", m: 2, t: "つららと雪の看板", hint: "軒先のつらら、雪をかぶった看板や自転車" },
+  { g: "季節", m: 3, t: "雪どけの路地", hint: "春の気配、雪の下から出てきた道" },
+  { g: "季節", m: 3, t: "歓送迎会の夜", hint: "花束を持った人、にぎやかな店先" },
+  { g: "季節", m: 4, t: "夜桜と旭川", hint: "川沿いの桜、千秋公園からの道のり" },
+  { g: "季節", m: 5, t: "新緑の川沿い", hint: "若葉、明るい夕方、川の音" },
+  { g: "季節", m: 6, t: "雨の日の川反", hint: "傘、濡れた石畳に映るネオン、雨の音" },
+  { g: "季節", m: 7, t: "竿燈まつりを待つ川反", hint: "提灯、準備の様子、夏の夜風" },
+  { g: "季節", m: 8, t: "竿燈の夜のあと", hint: "まつり帰りのにぎわい、夜遅くの灯り" },
+  { g: "季節", m: 9, t: "秋のはじまりの夕暮れ", hint: "早くなる日暮れ、虫の声、涼しい風" },
+  { g: "季節", m: 10, t: "秋の夜長の川反", hint: "あたたかい灯り、ひやおろしの張り紙" },
+  { g: "季節", m: 11, t: "初雪の夜", hint: "その冬はじめての雪、白くなる屋根" },
+  { g: "季節", m: 12, t: "雪の積もった川反通り", hint: "雪の夜の灯り、足あと、雪をかぶった看板" },
+  { g: "季節", m: 12, t: "年の瀬の川反", hint: "しめ飾り、忘年会帰りの人、年末の営業のはり紙" },
+  { g: "通り・場所", m: 0, t: "川反通りを端から端まで", hint: "旭川に沿って続く、川反の中心の通り" },
+  { g: "通り・場所", m: 0, t: "横町通りの路地", hint: "五丁目橋を渡った先、細い路地、ビルの入口" },
+  { g: "通り・場所", m: 0, t: "赤れんが館通り", hint: "酒蔵のアーチ看板、れんがの建物" },
+  { g: "通り・場所", m: 0, t: "川反の橋をわたる", hint: "旭川にかかる橋、橋から見える景色" },
+  { g: "通り・場所", m: 0, t: "ビルの階段と2階のお店", hint: "ビルの入口、階段の灯り、上の階の看板" },
+  { g: "通り・場所", m: 0, t: "川反の小さな神社・祠", hint: "街の中の小さな祈りの場所" },
+  { g: "通り・場所", m: 0, t: "駅から川反まで歩く", hint: "秋田駅から歩いて見える景色、道しるべ" },
+  { g: "時間帯", m: 0, t: "開店前の川反", hint: "夕方の準備、のれんを出す時間" },
+  { g: "時間帯", m: 0, t: "昼の川反、夜の川反", hint: "同じ場所を昼と夜に撮って比べる" },
+  { g: "時間帯", m: 0, t: "日が暮れる瞬間", hint: "灯りがひとつずつともる時間" },
+  { g: "時間帯", m: 0, t: "深夜の川反", hint: "閉店間近の灯り、タクシー、静かな通り" },
+  { g: "時間帯", m: 0, t: "朝の川反", hint: "夜とはちがう、静かな朝の通り" },
+  { g: "見つけたもの", m: 0, t: "川反通りの看板めぐり", hint: "昔ながらの看板、ネオン、手書きの文字" },
+  { g: "見つけたもの", m: 0, t: "のれんと扉", hint: "お店の入口の、のれんや扉のデザイン" },
+  { g: "見つけたもの", m: 0, t: "川反の灯り", hint: "提灯、ネオン、窓からもれる灯り" },
+  { g: "見つけたもの", m: 0, t: "川反の猫", hint: "通りで出会った猫（見かけたときに）" },
+  { g: "見つけたもの", m: 0, t: "古い建物と新しいお店", hint: "長く続く建物と、新しくできたお店" },
+  { g: "見つけたもの", m: 0, t: "メニュー看板・立て看板", hint: "店先のおすすめや、手書きの黒板" },
+  { g: "歴史・文化", m: 0, t: "花街のなごりをさがす", hint: "昔の建物、石畳、名前の残る場所" },
+  { g: "歴史・文化", m: 0, t: "川反と旭川の関係", hint: "川沿いに街ができた理由を、歩きながら" },
+  { g: "歴史・文化", m: 0, t: "地図で見る、昔と今の川反", hint: "昔の地図と同じ場所を歩いてみる" },
 ];
 const sanpoDraft = (n, theme) => {
   const t = theme ? theme.t : "（場所・テーマ）";
@@ -649,6 +670,8 @@ const sanpoDraft = (n, theme) => {
 <p>連載のほかの回は「<a href="/tag/sanpo">川反さんぽ</a>」からどうぞ。</p>`,
   };
 };
+const SANPO_GROUPS = ["季節", "通り・場所", "時間帯", "見つけたもの", "歴史・文化"];
+let spGroup = "おすすめ";
 views.sanpo = async (el) => {
   const articles = await loadArticles();
   const isSanpo = (a) => (a.tags || []).some((t) => t.slug === "sanpo");
@@ -681,9 +704,11 @@ views.sanpo = async (el) => {
         <p class="hint">記事の編集画面で「連載『川反さんぽ』の回にする」にチェックが入っている記事が、ここに並びます。下書きのまま置いておけば、次に書く回の準備として使えます。</p>
       </section>
       <section class="panel stack">
-        <h2 style="margin:0">テーマの候補</h2>
-        <p class="sub" style="margin:0">押すと、そのテーマで第${nextN}回の下書きが開きます。今月・来月のテーマが上に並びます。</p>
-        ${themes.map((x, i) => `<button type="button" class="btn sp-th" data-th="${SANPO_THEMES.indexOf(x)}"><span style="display:block;font-size:11px;opacity:.75">${x.m === now ? "今月" : x.m === next ? "来月" : x.m ? x.m + "月" : "いつでも"}${usedT(x.t) ? "・✓ 書いた" : ""}</span>${esc(x.t)}<span style="display:block;font-size:12px;opacity:.75">${esc(x.hint)}</span></button>`).join("")}
+        <h2 style="margin:0">テーマ集（${SANPO_THEMES.length}）</h2>
+        <p class="sub" style="margin:0">押すと、そのテーマで第${nextN}回の下書きが開きます。</p>
+        <div class="row" style="gap:6px;flex-wrap:wrap">${["おすすめ", ...SANPO_GROUPS].map((g) => `<button type="button" class="btn small${g === spGroup ? " primary" : ""}" data-grp="${esc(g)}">${esc(g)}</button>`).join("")}</div>
+        ${(spGroup === "おすすめ" ? themes.slice(0, 8) : SANPO_THEMES.filter((x) => x.g === spGroup)).map((x) => `<button type="button" class="btn sp-th" data-th="${SANPO_THEMES.indexOf(x)}"><span style="display:block;font-size:11px;opacity:.75">${x.m === now ? "今月" : x.m === next ? "来月" : x.m ? x.m + "月" : "いつでも"}・${esc(x.g)}${usedT(x.t) ? "・✓ 書いた" : ""}</span>${esc(x.t)}<span style="display:block;font-size:12px;opacity:.75">${esc(x.hint)}</span></button>`).join("")}
+        <div class="row" style="gap:6px;margin-top:6px"><input type="text" id="sp-own" placeholder="自分でテーマを入れる（例：五丁目橋の夕焼け）" style="flex:1;min-width:0"><button type="button" class="btn" id="sp-own-go">この題で書く</button></div>
       </section>
     </div>`;
   const open = (theme) => {
@@ -692,6 +717,8 @@ views.sanpo = async (el) => {
     go("articles:edit", d);
   };
   el.querySelector("#sp-new").onclick = () => open(null);
+  el.querySelectorAll("[data-grp]").forEach((b) => (b.onclick = () => { spGroup = b.dataset.grp; views.sanpo(el); }));
+  el.querySelector("#sp-own-go").onclick = () => { const t = el.querySelector("#sp-own").value.trim(); if (t) open({ t, hint: "（見つけたもの）" }); };
   el.querySelectorAll("[data-th]").forEach((b) => (b.onclick = () => open(SANPO_THEMES[+b.dataset.th])));
   el.querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => go("articles:edit", b.dataset.edit)));
 };
