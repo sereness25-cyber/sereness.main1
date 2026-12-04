@@ -1439,7 +1439,7 @@
       "name": "Café & Bar Sereness",
       "slug": "cafe-bar-sereness",
       "category": "bar",
-      "description": "秋田市川反の夜カフェ。\n焼きたてのホットサンドやフルーツサンド、スイーツと、あたたかいコーヒーでほっとひと息つけるお店です。\nCafe Plan（ソフトドリンク飲み放題）があるので、お酒を飲まない方もお気軽にどうぞ。もちろんお酒も楽しめます。\nカラオケやボードゲーム、ダーツ、スポーツ観戦も。\nおひとり様、女性のお客様も大歓迎です。",
+      "description": "秋田市川反の夜更しカフェ。\n焼きたてのホットサンドやフルーツサンド、スイーツと、あたたかいコーヒーでほっとひと息つけるお店です。\nCafe Plan（ソフトドリンク飲み放題）があるので、お酒を飲まない方もお気軽に。\nもちろんお酒も楽しめます。\nカラオケやボードゲーム、ダーツ、スポーツ観戦も。\nおひとり様、女性のお客様も大歓迎です。",
       "address": "秋田県秋田市大町5-2-7 SCビル2F",
       "lat": 39.714325,
       "lng": 140.115799,
@@ -1451,7 +1451,7 @@
       "seats": "18",
       "solo_ok": true,
       "non_alcohol": true,
-      "beginner_welcome": true,
+      "beginner_welcome": false,
       "sns": {
         "instagram": "https://www.instagram.com/cafe_bar.sereness/",
         "x": "",
@@ -1460,11 +1460,11 @@
       },
       "website": "https://sereness25-cyber.github.io/Cafe-Bar-Sereness/",
       "image": "https://sereness25-cyber.github.io/sereness.main1/kawabata-data/images/drive/1_0kVZyaRyFziSmJnGKOeD8tyd9GFacJJ.webp",
-      "image_alt": "Café & Bar Sereness（秋田市川反の夜カフェ）",
+      "image_alt": "Café & Bar Sereness（秋田市川反の夜更しカフェ）",
       "photo_permission": true,
       "verified_at": "2026-12-01",
       "is_published": true,
-      "updated_at": "2026-12-01T04:50:56.218Z",
+      "updated_at": "2026-12-04T04:42:30.368Z",
       "sources": [
         {
           "label": "Café & Bar Sereness 公式サイト（運営元）",
