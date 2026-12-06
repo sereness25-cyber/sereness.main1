@@ -936,6 +936,35 @@
   .crowd.c-mid i{background:#E6B43C;box-shadow:0 0 8px rgba(230,180,60,.7)}
   .crowd.c-high i{background:#E0783C;box-shadow:0 0 8px rgba(224,120,60,.7)}
   .crowd.c-full i{background:#C8506A;box-shadow:0 0 8px rgba(200,80,106,.7)}
+
+  /* 料金：プラン名とワンドリンク制 */
+  .plan2 .plan-head h3 small{display:block;font-size:.62em;font-weight:500;letter-spacing:.08em;opacity:.8;margin-top:2px}
+  .plan-one{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FFF1DC;border:1px solid #E8C99A;color:#3E2A20;font-size:13px;line-height:1.7}
+  .plan-one b{display:block;font-size:14.5px;color:#A0652B}
+  .plan-one .from-badge{margin-left:6px}
+  /* 今夜行ってみる */
+  .go-tonight{max-width:520px;margin:22px auto 0;padding:0 16px;display:flex;flex-direction:column;gap:10px;text-align:center}
+  .go-tonight .btn{display:block;text-align:center}
+  .go-tonight .btn-sub{background:#fff !important;color:#3E2A20 !important;border:1px solid #3E2A20 !important}
+  .go-tonight p{margin:2px 0 0;font-size:13px;color:#8A6A55}
+  section.price .pr-deco{min-height:0}
+  .cn-intro{margin:18px 0 6px;font-family:var(--serif);font-size:15.5px;line-height:2;color:#3E2A20}
+  .cn-intro b{color:#A0652B}
+
+  /* ===== ページの長さをまとめる（スマホ） ===== */
+  @media (max-width:600px){
+    body > section{padding-top:48px !important;padding-bottom:48px !important}
+    section.deep.ways{padding-top:56px !important;padding-bottom:56px !important}
+    .cn-head{padding-bottom:28px}
+    .rc-row{min-height:92px !important;padding:10px 14px 10px 18px !important}
+    .rc-list{gap:10px !important}
+    .fq-head,.rc-head{margin-bottom:16px !important}
+    details.fq{margin-bottom:10px !important}
+    .in-list li{padding:10px 0 12px !important}
+    section.closing{padding-top:56px !important;padding-bottom:56px !important}
+    .ways-grid{gap:10px !important}
+    .way-photo{aspect-ratio:1/.8 !important}
+  }
 </style>
 </head>
 <body>
@@ -1206,7 +1235,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">営業時間を確認中</span></div>
     <p class="crowd" id="crowd" hidden aria-live="polite"></p>
     <div class="headline">
-      <h1><span class="l1"><span class="k">いつもの</span>夜<span class="k">に、</span></span><span class="script">ちょっと</span><span class="l3">特別<span class="k">な</span>時間<span class="k">を</span>。</span></h1>
+      <h1><span class="l1"><span class="k">いつもの</span>夜<span class="k">に、</span></span><span class="script">ちょっと</span><span class="l3">夜更<span class="k">かしを</span>。</span></h1>
     </div>
     <i class="rule" aria-hidden="true"></i>
     <p>コーヒーとお酒、そしてエンタメ。<br>カラオケもゲームも楽しめる、<br>秋田・川反の夜カフェ。</p>
@@ -1236,35 +1265,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
       </div>
     </div>
 
-    <div class="cn-lead">
-      <p class="cn-big">楽しみ方は、<br>あなた次第。</p>
-      <i class="cn-rule"></i>
-      <p class="cn-small">その日の気分で<br>自由に楽しめる夜を。</p>
-    </div>
-
-    <ul class="cn-list">
-      <li>
-        <span class="cn-ico"><svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20h22v8a10 10 0 0 1-10 10h-2A10 10 0 0 1 9 28z"/><path d="M31 23h3a5 5 0 0 1 0 10h-3"/><path d="M16 7c-2 3 2 5 0 8M23 7c-2 3 2 5 0 8"/><path d="M7 42h28"/></svg><span class="cn-en">Café</span></span>
-        <span class="cn-text">コーヒーやお酒を、静かに楽しむ夜も。</span>
-        <span class="cn-tail"><i></i><b>01</b></span>
-      </li>
-      <li>
-        <span class="cn-ico"><svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="14" r="4.500"/><circle cx="12" cy="19" r="3.500"/><circle cx="36" cy="19" r="3.500"/><path d="M16 36v-4a8 8 0 0 1 16 0v4z"/><path d="M5 34v-3a6 6 0 0 1 6-6"/><path d="M43 34v-3a6 6 0 0 0-6-6"/></svg><span class="cn-en">Friends</span></span>
-        <span class="cn-text">仲間と盛り上がる夜も。</span>
-        <span class="cn-tail"><i></i><b>02</b></span>
-      </li>
-      <li>
-        <span class="cn-ico"><svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="6"/><path d="M12 40v-2a12 12 0 0 1 24 0v2"/><path d="M38 8a5 5 0 1 0 4 8a6 6 0 0 1-4-8z"/></svg><span class="cn-en">Alone</span></span>
-        <span class="cn-text">ひとりで、ゆっくり過ごす夜も。</span>
-        <span class="cn-tail"><i></i><b>03</b></span>
-      </li>
-      <li>
-        <span class="cn-ico"><svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><path d="M19 35V11l17-4v24"/><circle cx="14.500" cy="35" r="4.500"/><circle cx="31.500" cy="31" r="4.500"/><path d="M19 18l17-4"/></svg><span class="cn-en">Relax</span></span>
-        <span class="cn-text">その日の気分に合わせて楽しめる場所。</span>
-        <span class="cn-tail"><i></i><b>04</b></span>
-      </li>
-    </ul>
-
+    <p class="cn-intro">コーヒーとお酒、そしてエンタメ。<br>ひとりでゆっくりも、仲間とにぎやかにも。<br>その日の気分で、自由に過ごせる<b>大人の夜更かしカフェ</b>です。</p>
     <p class="cn-end">それが、Café &amp; Bar Sereness。</p>
     <i class="cn-swoosh cn-swoosh-end"></i>
   </div>
@@ -1361,7 +1362,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     <div class="pr-head">
       <div class="pr-deco" aria-hidden="true">
         <i class="pr-vline"></i>
-        <span class="pr-script">Good<br>Drink<br>Good<br>Time</span>
+
         <svg class="pr-leaf" viewBox="0 0 170 270" aria-hidden="true">
       <path d="M30 262 C60 200 95 130 140 18" fill="none" stroke="#FBEBD2" stroke-width="1.2"/>
       <g fill="none" stroke="#FBEBD2" stroke-width="1.1">
@@ -1381,10 +1382,25 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
     </div>
 
     <div class="plans2">
+      <article class="plan2 plan2-soft">
+        <div class="plan-art ph" data-img="images/softdrink.jpg" aria-hidden="true"></div>
+        <div class="plan-body">
+          <div class="plan-head"><h3>Cafe Plan<small>ソフトドリンク飲み放題</small></h3><i class="plan-line"></i><span class="plan-script">Soft Drink</span></div>
+          <p class="plan-desc">お酒を飲まない方も、ゆっくり楽しめます。<br>お酒は単品でご注文いただけます。</p>
+          <dl class="plan-prices">
+            <div><dt>男性</dt><dd>1,100<small>円</small></dd></div>
+            <div class="plan-vl"></div>
+            <div><dt>女性</dt><dd>550<small>円</small></dd></div>
+          </dl>
+          <p class="plan-time">男性：90分（延長 30分ごと550円）<br>女性：時間無制限</p>
+          <p class="plan-one"><b>男性は、ワンドリンク制もあります</b>30分 330円＋ドリンク代。仕事帰りの寄り道にどうぞ。<span class="from-badge" data-until="2026-12-10">12/10〜</span></p>
+        </div>
+      </article>
+
       <article class="plan2 plan2-alc">
         <div class="plan-art ph" data-hero="1" data-size="330%" data-pos="93% 90%" aria-hidden="true" style="background-size:330%;background-position:93% 90%"></div>
         <div class="plan-body">
-          <div class="plan-head"><h3>アルコール飲み放題</h3><i class="plan-line"></i><span class="plan-script">Alcohol</span></div>
+          <div class="plan-head"><h3>Bar Plan<small>お酒も飲み放題</small></h3><i class="plan-line"></i><span class="plan-script">Alcohol</span></div>
           <p class="plan-desc">カクテル・サワー・ウイスキーなど<br>豊富なドリンクを楽しめます。</p>
           <dl class="plan-prices">
             <div><dt>男性</dt><dd>2,650<small>円</small></dd></div>
@@ -1395,22 +1411,10 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
         </div>
       </article>
 
-      <article class="plan2 plan2-soft">
-        <div class="plan-art ph" data-img="images/softdrink.jpg" aria-hidden="true"></div>
-        <div class="plan-body">
-          <div class="plan-head"><h3>ソフトドリンク飲み放題</h3><i class="plan-line"></i><span class="plan-script">Soft Drink</span></div>
-          <p class="plan-desc">お酒を飲まない方も、ゆっくり楽しめます。<br>お酒は単品でご注文いただけます。</p>
-          <dl class="plan-prices">
-            <div><dt>男性</dt><dd>1,100<small>円</small></dd></div>
-            <div class="plan-vl"></div>
-            <div><dt>女性</dt><dd>550<small>円</small></dd></div>
-          </dl>
-          <p class="plan-time">男性：90分（延長 30分ごと550円）<br>女性：時間無制限<br>男性はワンドリンク制（30分330円）もあります<span class="from-badge" data-until="2026-12-10">12/10〜</span></p>
-        </div>
-      </article>
     </div>
   </div>
   <p class="pr-more"><a href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/menu.html">料金・メニューをくわしく見る（公式サイト）→</a></p>
+  <div class="go-tonight"><a class="btn btn-main" href="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/reserve.html">今夜行ってみる（WEB予約）</a><a class="btn btn-sub" href="#access">行き方を見る</a><p>予約なしでも、ひとりでも、お気軽にどうぞ。</p></div>
 </section>
 
 <section class="situations-sec rc" id="scenes">
@@ -1436,10 +1440,10 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
         <g fill="#E9BE6E" opacity=".7"><circle cx="150" cy="88" r="1.6"/><circle cx="246" cy="182" r="1.4"/><circle cx="300" cy="196" r="1.2"/><circle cx="104" cy="70" r="1.2"/></g>
       </svg>
       <script>/* 右上の写真：クリスマス期間（12/25の営業が終わるまで）はクリスマスの写真、そのあとは月夜の写真 */(function(){var i=document.getElementById('rcPhoto');if(i&&new Date()<new Date('2026-12-26T05:00:00')){i.setAttribute('href','images/rc-xmas.webp')}})();</script>
-      <span class="rc-script" aria-hidden="true">Recommended</span><svg class="rc-swash" viewBox="0 0 170 80" aria-hidden="true"><path d="M2 60 C40 70 90 62 120 36 C134 22 146 14 150 22 C154 30 142 40 132 36" fill="none" stroke="#D2A25A" stroke-width="1.6" stroke-linecap="round"/><path d="M130 30 C122 8 144 2 150 16 C156 2 178 10 166 30 C160 40 150 46 150 46 C150 46 138 40 130 30Z" fill="none" stroke="#D2A25A" stroke-width="1.6" stroke-linejoin="round" transform="translate(-8 4) scale(.92)"/></svg>
+      <svg class="rc-swash" viewBox="0 0 170 80" aria-hidden="true"><path d="M2 60 C40 70 90 62 120 36 C134 22 146 14 150 22 C154 30 142 40 132 36" fill="none" stroke="#D2A25A" stroke-width="1.6" stroke-linecap="round"/><path d="M130 30 C122 8 144 2 150 16 C156 2 178 10 166 30 C160 40 150 46 150 46 C150 46 138 40 130 30Z" fill="none" stroke="#D2A25A" stroke-width="1.6" stroke-linejoin="round" transform="translate(-8 4) scale(.92)"/></svg>
       <h2 class="rc-title">こんな方に<b>おすすめ</b><i>!</i></h2>
       <i class="rc-swoosh" aria-hidden="true"></i>
-      <p class="rc-intro">セレネスは、いろいろな楽しみ方ができるお店です。<br>あなたにぴったりの過ごし方を、見つけてみてください。</p>
+      <p class="rc-intro">あなたにぴったりの過ごし方を。</p>
     </div>
     <ul class="rc-list">
       <li class="rc-row r1">
@@ -1454,17 +1458,9 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
         <div class="rc-text"><h3>女子会</h3><i class="rc-ul" aria-hidden="true"></i><p>おしゃれなカクテルや<br>スイーツを楽しみながら、<br>おしゃべりでリフレッシュ。</p></div>
         <div class="rc-photo ph" data-img="images/rc3.jpg" data-size="cover" data-pos="100% 50%" aria-hidden="true" style="background-size:cover;background-position:100% 50%"></div>
       </li>
-      <li class="rc-row r4">
-        <div class="rc-text"><h3>二次会・三次会</h3><i class="rc-ul" aria-hidden="true"></i><p>飲み放題で、まだまだ<br>楽しい時間を。</p></div>
-        <div class="rc-photo ph" data-img="images/rc4.jpg" data-size="cover" data-pos="100% 50%" aria-hidden="true" style="background-size:cover;background-position:100% 50%"></div>
-      </li>
       <li class="rc-row r5">
         <div class="rc-text"><h3>お酒を飲まない方</h3><i class="rc-ul" aria-hidden="true"></i><p>ソフトドリンク飲み放題で<br>気軽に楽しめます。<br>カフェ感覚でもどうぞ。</p></div>
         <div class="rc-photo ph" data-img="images/rc5.jpg" data-size="cover" data-pos="100% 50%" aria-hidden="true" style="background-size:cover;background-position:100% 50%"></div>
-      </li>
-      <li class="rc-row r6">
-        <div class="rc-text"><h3>デート</h3><i class="rc-ul" aria-hidden="true"></i><p>落ち着いた空間で、<br>いつもと違う特別な時間を。</p></div>
-        <div class="rc-photo ph" data-img="images/rc6.jpg" data-size="cover" data-pos="100% 50%" aria-hidden="true" style="background-size:cover;background-position:100% 50%"></div>
       </li>
     </ul>
   </div>
@@ -1477,7 +1473,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
       <span class="fq-script" aria-hidden="true">FAQ</span>
       <h2 class="fq-title"><b>初めて</b>の方へ</h2>
       <svg class="fq-swoosh" viewBox="0 0 400 60" aria-hidden="true"><path d="M4 42 C70 14 150 12 225 30 S345 46 372 24" fill="none" stroke="#D9A94B" stroke-width="1.6" stroke-linecap="round"/><path d="M372 24 C362 4 380 0 384 12 C390 0 408 6 396 22 C392 28 384 32 384 32 C384 32 376 28 372 24Z" fill="none" stroke="#D9A94B" stroke-width="1.4" stroke-linejoin="round" transform="translate(-10 4) scale(.9)"/></svg>
-      <p class="fq-lead">BARは初めてでも大丈夫。<br>気になることを、先にお答えします。</p>
+      <p class="fq-lead">夜カフェがはじめてでも、大丈夫。<br>気になることを、先にお答えします。</p>
     </div>
     <details class="fq f1">
       <summary><span class="fq-q" aria-hidden="true">Q.</span><span class="fq-t">一人でも入れますか?</span><span class="fq-plus" aria-hidden="true"></span></summary>
@@ -1544,7 +1540,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
         <div class="sv-body">
           <h3>恋愛相談</h3><i class="sv-line"></i>
           <p class="sv-q">恋の悩み、<br>ちょっと話してみませんか?</p>
-          <p class="sv-d">恋愛相談所も運営しているセレネスならではのサービスです。</p>
+          <p class="sv-d">恋愛のこと、日々のこと。マスターが、ゆっくりお話をききます。お気軽に。</p>
         </div>
       </article>
 
