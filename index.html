@@ -948,6 +948,23 @@
   .go-tonight .btn-sub{background:#fff !important;color:#3E2A20 !important;border:1px solid #3E2A20 !important}
   .go-tonight p{margin:2px 0 0;font-size:13px;color:#8A6A55}
   section.price .pr-deco{min-height:0}
+  .cn-intro{margin:18px 0 6px;font-family:var(--serif);font-size:15.5px;line-height:2;color:#3E2A20}
+  .cn-intro b{color:#A0652B}
+
+  /* ===== ページの長さをまとめる（スマホ） ===== */
+  @media (max-width:600px){
+    body > section{padding-top:48px !important;padding-bottom:48px !important}
+    section.deep.ways{padding-top:56px !important;padding-bottom:56px !important}
+    .cn-head{padding-bottom:28px}
+    .rc-row{min-height:92px !important;padding:10px 14px 10px 18px !important}
+    .rc-list{gap:10px !important}
+    .fq-head,.rc-head{margin-bottom:16px !important}
+    details.fq{margin-bottom:10px !important}
+    .in-list li{padding:10px 0 12px !important}
+    section.closing{padding-top:56px !important;padding-bottom:56px !important}
+    .ways-grid{gap:10px !important}
+    .way-photo{aspect-ratio:1/.8 !important}
+  }
 </style>
 </head>
 <body>
@@ -1248,35 +1265,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
       </div>
     </div>
 
-    <div class="cn-lead">
-      <p class="cn-big">楽しみ方は、<br>あなた次第。</p>
-      <i class="cn-rule"></i>
-      <p class="cn-small">その日の気分で<br>自由に楽しめる夜を。</p>
-    </div>
-
-    <ul class="cn-list">
-      <li>
-        <span class="cn-ico"><svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20h22v8a10 10 0 0 1-10 10h-2A10 10 0 0 1 9 28z"/><path d="M31 23h3a5 5 0 0 1 0 10h-3"/><path d="M16 7c-2 3 2 5 0 8M23 7c-2 3 2 5 0 8"/><path d="M7 42h28"/></svg><span class="cn-en">Café</span></span>
-        <span class="cn-text">コーヒーやお酒を、静かに楽しむ夜も。</span>
-        <span class="cn-tail"><i></i><b>01</b></span>
-      </li>
-      <li>
-        <span class="cn-ico"><svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="14" r="4.500"/><circle cx="12" cy="19" r="3.500"/><circle cx="36" cy="19" r="3.500"/><path d="M16 36v-4a8 8 0 0 1 16 0v4z"/><path d="M5 34v-3a6 6 0 0 1 6-6"/><path d="M43 34v-3a6 6 0 0 0-6-6"/></svg><span class="cn-en">Friends</span></span>
-        <span class="cn-text">仲間と盛り上がる夜も。</span>
-        <span class="cn-tail"><i></i><b>02</b></span>
-      </li>
-      <li>
-        <span class="cn-ico"><svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="6"/><path d="M12 40v-2a12 12 0 0 1 24 0v2"/><path d="M38 8a5 5 0 1 0 4 8a6 6 0 0 1-4-8z"/></svg><span class="cn-en">Alone</span></span>
-        <span class="cn-text">ひとりで、ゆっくり過ごす夜も。</span>
-        <span class="cn-tail"><i></i><b>03</b></span>
-      </li>
-      <li>
-        <span class="cn-ico"><svg viewBox="0 0 48 48" stroke-linecap="round" stroke-linejoin="round"><path d="M19 35V11l17-4v24"/><circle cx="14.500" cy="35" r="4.500"/><circle cx="31.500" cy="31" r="4.500"/><path d="M19 18l17-4"/></svg><span class="cn-en">Relax</span></span>
-        <span class="cn-text">その日の気分に合わせて楽しめる場所。</span>
-        <span class="cn-tail"><i></i><b>04</b></span>
-      </li>
-    </ul>
-
+    <p class="cn-intro">コーヒーとお酒、そしてエンタメ。<br>ひとりでゆっくりも、仲間とにぎやかにも。<br>その日の気分で、自由に過ごせる<b>大人の夜更かしカフェ</b>です。</p>
     <p class="cn-end">それが、Café &amp; Bar Sereness。</p>
     <i class="cn-swoosh cn-swoosh-end"></i>
   </div>
@@ -1454,7 +1443,7 @@ window.SCHEDULE_API = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_
       <svg class="rc-swash" viewBox="0 0 170 80" aria-hidden="true"><path d="M2 60 C40 70 90 62 120 36 C134 22 146 14 150 22 C154 30 142 40 132 36" fill="none" stroke="#D2A25A" stroke-width="1.6" stroke-linecap="round"/><path d="M130 30 C122 8 144 2 150 16 C156 2 178 10 166 30 C160 40 150 46 150 46 C150 46 138 40 130 30Z" fill="none" stroke="#D2A25A" stroke-width="1.6" stroke-linejoin="round" transform="translate(-8 4) scale(.92)"/></svg>
       <h2 class="rc-title">こんな方に<b>おすすめ</b><i>!</i></h2>
       <i class="rc-swoosh" aria-hidden="true"></i>
-      <p class="rc-intro">セレネスは、いろいろな楽しみ方ができるお店です。<br>あなたにぴったりの過ごし方を、見つけてみてください。</p>
+      <p class="rc-intro">あなたにぴったりの過ごし方を。</p>
     </div>
     <ul class="rc-list">
       <li class="rc-row r1">
