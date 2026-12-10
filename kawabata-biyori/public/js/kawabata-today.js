@@ -51,7 +51,7 @@
 
 
   /* セレネスの営業日は、メインのホームページのカレンダーを優先する（入力を1か所で済ませるため） */
-  var MAIN_JS = "https://sereness25-cyber.github.io/Cafe-Bar-Sereness/main-calendar.js?v=1";
+  var MAIN_JS = "https://sereness25-cyber.github.io/Cafe-Bar-Sereness/main-calendar.js?v=2";
   function withMainCal(cb) {
     if (window.SereMainCal) return cb();
     var sc = document.createElement("script"); sc.src = MAIN_JS; sc.onload = cb; document.head.appendChild(sc);

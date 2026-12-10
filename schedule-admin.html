@@ -245,6 +245,7 @@
   </form>
 </div>
 
+<script src="https://sereness25-cyber.github.io/Cafe-Bar-Sereness/main-calendar.js?v=2"></script>
 <script>
 /* 営業スケジュールを保存している Apps Script のウェブアプリURL */
 var API_URL = 'https://script.google.com/macros/s/AKfycbwOwYiigmue3tHoj_PnGPtxaWktpb4mGLaULf9qzeyGix7q_voD_mq0vqL2iq-URQym/exec';
@@ -675,7 +676,10 @@ function sameTime(a, b){ return a && b && a.open.replace(/^0/, '') === b.open.re
 function syncFromMain(){
   var btn = $('syncMain');
   btn.disabled = true; btn.textContent = '読み込み中…';
-  fetch(MAIN_DATA + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(j){
+  // いちばん新しい内容（メインの Apps Script）から読む。読めなければ data.json（10分ごとの写し）
+  var live = window.SereMainCal ? SereMainCal.load(true).then(function(c){ return { calendar: c }; })
+    : fetch(MAIN_DATA + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.json(); });
+  live.then(function(j){
     var tk = todayKey(), byDate = {};
     (j.calendar || []).forEach(function(c){
       if (!c || !c.date || c.date < tk) return;
