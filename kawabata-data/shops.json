@@ -1566,12 +1566,45 @@
           "note": ""
         },
         {
+          "date": "2026-12-27",
+          "closed": false,
+          "ranges": [
+            {
+              "open": "19:00",
+              "close": "27:00"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "date": "2026-12-28",
+          "closed": false,
+          "ranges": [
+            {
+              "open": "19:00",
+              "close": "27:00"
+            }
+          ],
+          "note": ""
+        },
+        {
+          "date": "2026-12-29",
+          "closed": false,
+          "ranges": [
+            {
+              "open": "19:00",
+              "close": "27:00"
+            }
+          ],
+          "note": ""
+        },
+        {
           "date": "2026-12-30",
           "closed": false,
           "ranges": [
             {
               "open": "19:00",
-              "close": "25:00"
+              "close": "27:00"
             }
           ],
           "note": ""
