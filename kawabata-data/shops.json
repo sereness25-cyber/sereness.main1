@@ -1539,17 +1539,6 @@
       ],
       "specials": [
         {
-          "date": "2026-12-11",
-          "closed": false,
-          "ranges": [
-            {
-              "open": "19:00",
-              "close": "27:00"
-            }
-          ],
-          "note": "貸切 21:15〜23:15"
-        },
-        {
           "date": "2026-12-20",
           "closed": true,
           "note": ""
