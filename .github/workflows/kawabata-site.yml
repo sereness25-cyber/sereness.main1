@@ -36,7 +36,9 @@ jobs:
           git add -A kawabata-data
           if git diff --cached --quiet; then changed=false; else changed=true; fi
           echo "データの変更: $changed"
-          if [ "$changed" = true ] || [ "${{ github.event_name }}" != "schedule" ]; then
+          # 日本時間の0時ごろにも1日1回作り直す（季節の特集など、日付で変わる所のため）
+          midnight=false; if [ "$(date -u +%H)" = "15" ] && [ "$(date -u +%M | sed 's/^0//')" -lt 10 ]; then midnight=true; fi
+          if [ "$changed" = true ] || [ "$midnight" = true ] || [ "${{ github.event_name }}" != "schedule" ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
           else
             echo "build=false" >> "$GITHUB_OUTPUT"

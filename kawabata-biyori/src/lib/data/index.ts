@@ -49,7 +49,34 @@ export function mapArticleRow(row: ArticleRow): Article {
   };
 }
 
-const loadArticles = cache(async (): Promise<Article[]> => {
+/**
+ * 季節の特集：決めた期間だけ、テーマに合う記事を「編集部のおすすめ（特集）」にし、季節の終わった記事を特集から外す。
+ * 期間が過ぎると、管理画面で決めた特集にもどる。テーマに合う記事がまだ1本もないときは何も変えない。
+ */
+const SEASON_FEATURES: { from: string; to: string; on: RegExp; off: RegExp }[] = [
+  // 年末年始：年末年始・帰省・初飲みの記事を特集にし、忘年会の記事は特集から外す
+  { from: "2026-12-22", to: "2027-01-15", on: /年末年始|帰省|初飲み|新年最初/, off: /忘年会/ },
+  // クリスマスが終わったら、クリスマス・イルミネーションの記事を「編集部のおすすめ」の後ろへ
+  { from: "2026-12-26", to: "2027-01-15", on: /年末年始|帰省|初飲み|新年最初/, off: /クリスマス|イルミネーション/ },
+];
+function seasonal(list: Article[]): Article[] {
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 日本時間の日付
+  const text = (a: Article) => a.title + " " + a.tags.map((t) => t.name).join(" ");
+  for (const rule of SEASON_FEATURES) {
+    if (today < rule.from || today > rule.to) continue;
+    if (!list.some((a) => rule.on.test(text(a)))) continue; // テーマの記事がまだないときは変えない
+    list = list.map((a) => {
+      const t = text(a);
+      if (rule.on.test(t)) return { ...a, is_featured: true };
+      if (rule.off.test(t)) return { ...a, is_featured: false, season_off: true };
+      return a;
+    });
+  }
+  return list;
+}
+
+const loadArticles = cache(async (): Promise<Article[]> => seasonal(await loadArticlesRaw()));
+const loadArticlesRaw = async (): Promise<Article[]> => {
   if (isJson()) return jsonArticles();
   if (isDemo()) return DEMO_ARTICLES;
   // RLS が「公開済み」または「予約時刻を過ぎた予約記事」だけを返す
@@ -59,7 +86,7 @@ const loadArticles = cache(async (): Promise<Article[]> => {
     .order("published_at", { ascending: false });
   if (error) throw new Error(`記事の取得に失敗しました: ${error.message}`);
   return (data as ArticleRow[]).map(mapArticleRow);
-});
+};
 
 export const getCategories = cache(async (): Promise<Category[]> => {
   if (isJson()) return jsonCategories();

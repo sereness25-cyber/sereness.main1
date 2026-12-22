@@ -82,7 +82,8 @@ export default async function HomePage() {
   const heroImg = cover?.hero_photo || cover?.thumbnail || PHOTOS.hero.src;
   // Editor's Pick：その号のおすすめ → その号の新しい記事 → これまでのおすすめ（巻頭特集の記事は除く）
   const picks: Article[] = [];
-  for (const a of [...inIssue.filter((x) => x.is_featured), ...inIssue.filter((x) => !x.is_featured), ...featured, ...latest]) {
+  const fresh = (x: Article) => !x.season_off;
+  for (const a of [...inIssue.filter((x) => x.is_featured), ...inIssue.filter((x) => !x.is_featured && fresh(x)), ...featured, ...latest.filter(fresh), ...inIssue, ...latest]) {
     if (picks.length >= 3) break;
     if (a.id !== cover?.id && !picks.some((x) => x.id === a.id)) picks.push(a);
   }

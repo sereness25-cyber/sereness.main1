@@ -28,6 +28,8 @@ export type Article = {
   seo_description: string;
   focus_keyword: string;
   is_featured: boolean;
+  /** 季節が終わった記事（トップの「編集部のおすすめ」では後ろに回す） */
+  season_off?: boolean;
   /** トップの巻頭特集に出す大きい文字（空なら記事タイトルから自動） */
   hero_title?: string;
   /** トップの巻頭特集の写真（空ならアイキャッチ → 既定の写真） */
