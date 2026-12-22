@@ -57,10 +57,7 @@ export function jsonArticles(): Article[] {
   const cats = new Map(jsonCategories().map((c) => [c.slug, c]));
   const shopIds = new Map(read<Shop>("shops.json", "shops").map((s) => [s.slug, s.id]));
   const now = Date.now();
-  // articles-extra.json：管理画面を通さずに足した記事（同じスラッグの記事が管理画面にあれば、そちらを使う）
-  const main = read<JsonArticle>("articles.json", "articles");
-  const extra = read<JsonArticle>("articles-extra.json", "articles").filter((x) => !main.some((m) => m.slug === x.slug));
-  return [...main, ...extra]
+  return read<JsonArticle>("articles.json", "articles")
     .filter((a) => (a.status === "published" || a.status === "scheduled") && a.published_at && new Date(a.published_at).getTime() <= now)
     .map(({ category_slugs, shop_slugs, ...a }) => ({
       ...a,
