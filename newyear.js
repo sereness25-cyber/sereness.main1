@@ -19,7 +19,7 @@
   var NY = phase === "shogatsu";
 
   var DAYS = '<ul class="ny-days">'
-    + '<li><span>12/30（水）</span><span>19:00〜1:00 年内最終営業</span></li>'
+    + '<li><span>12/30（水）</span><span>19:00〜翌3:00 年内最終営業</span></li>'
     + '<li class="off"><span>12/31（木）〜1/3（日）</span><span>お休み</span></li>'
     + '<li class="on"><span>1/4（月）</span><span>19:00〜 通常営業</span></li>'
     + '<li class="off"><span>1/6（水）</span><span>定休日</span></li>'
