@@ -66,6 +66,11 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://sereness25-cyber.github.io/sereness.main1/kawabata/articles/kawabata-hatsunomi</loc>
+<lastmod>2026-12-22T00:00:00.000Z</lastmod>
+<priority>0.8</priority>
+</url>
+<url>
 <loc>https://sereness25-cyber.github.io/sereness.main1/kawabata/articles/kawabata-nenmatsu</loc>
 <lastmod>2026-12-22T00:00:00.000Z</lastmod>
 <priority>0.8</priority>
@@ -187,6 +192,14 @@
 <url>
 <loc>https://sereness25-cyber.github.io/sereness.main1/kawabata/category/future</loc>
 <priority>0.5</priority>
+</url>
+<url>
+<loc>https://sereness25-cyber.github.io/sereness.main1/kawabata/tag/shinnen</loc>
+<priority>0.3</priority>
+</url>
+<url>
+<loc>https://sereness25-cyber.github.io/sereness.main1/kawabata/tag/hatsunomi</loc>
+<priority>0.3</priority>
 </url>
 <url>
 <loc>https://sereness25-cyber.github.io/sereness.main1/kawabata/tag/nenmatsu-nenshi</loc>
