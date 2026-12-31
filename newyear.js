@@ -33,7 +33,7 @@
     heroBg: IMG + 'torii-sunrise.webp',
     secImg: 'cafe-kagami.webp', secAlt: '鏡餅とカフェラテ',
     en: 'Happy New Year', ttl: 'あけましておめでとう<br>ございます。',
-    txt: '旧年中は、たくさんのご来店をありがとうございました。<br>今年も、ほっとひと息つける夜をご用意してお待ちしています。',
+    txt: '旧年中は、たくさんのご来店をありがとうございました。<br>今年も、ゆっくりくつろげる夜をご用意してお待ちしています。',
     pics: [['cafe-osechi2.webp', 'お正月のテーブル'], ['hatsumode.webp', '初詣'], ['kite.webp', '冬晴れの凧あげ']],
     cta: '新年のご予約', mark: '🎍', flake: 'rgba(255,226,160,.85)'
   } : {
